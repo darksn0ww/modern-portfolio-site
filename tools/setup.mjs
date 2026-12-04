@@ -56,6 +56,7 @@ async function secrets() {
     if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) { say('  Use lowercase letters, digits and dashes only.'); continue; }
     let pw = await ask(`  Password for "${id}" (blank = generate a strong one)`);
     if (!pw) { pw = secret(15); say(`  Generated password for "${id}":  ${pw}   <- save this now`); }
+    else if (pw.length < 12 && !(await yes('  That password is short and easy to guess. Use it anyway?', false))) continue;
     vaults[id] = pw;
   }
   if (!Object.keys(vaults).length) { say('No vaults given: skipping VAULT_PASSWORDS.'); return; }

@@ -363,6 +363,10 @@ $('lbClose').addEventListener('click', closeLightbox);
 $('lbPrev').addEventListener('click', () => nudge(-1));
 $('lbNext').addEventListener('click', () => nudge(1));
 $('slideshowBtn').addEventListener('click', startSlideshow);
+$('lockBtn').addEventListener('click', async () => {
+  await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+  location.reload();
+});
 $('lbPause').addEventListener('click', toggleSlideshowPause);
 lbEl.addEventListener('click', e => { if (e.target === lbEl) closeLightbox(); });
 

@@ -148,3 +148,19 @@ test('oddly spelled URLs for private files still need a session', async () => {
   }
   assert.equal((await call('//_v/video.html')).status, 302);
 });
+
+test('changing SESSION_EPOCH signs everyone out, and logout clears the cookie', async () => {
+  const cookie = await cookieOf();
+  const status = async e => (await call('/api/session', { headers: { Cookie: cookie } }, e)).status;
+  assert.equal(await status(env), 200);
+  assert.equal(await status({ ...env, SESSION_EPOCH: 'two' }), 401);
+  const out = await call('/api/logout', { method: 'POST', headers: { Cookie: cookie } });
+  assert.match(out.headers.get('Set-Cookie'), /Max-Age=0/);
+  assert.equal((await call('/api/logout')).status, 405);
+});
+
+test('responses carry HSTS with subdomains and a same-origin opener policy', async () => {
+  const res = await call('/');
+  assert.match(res.headers.get('Strict-Transport-Security'), /includeSubDomains/);
+  assert.equal(res.headers.get('Cross-Origin-Opener-Policy'), 'same-origin');
+});

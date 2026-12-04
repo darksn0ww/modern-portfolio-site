@@ -7,6 +7,7 @@
 //                     of passwords). The password typed on the lock screen picks the vault.
 //
 // Variables (wrangler.toml [vars]; all optional):
+//   SESSION_EPOCH     any text; change it to sign everyone out (old cookies stop working) without changing AUTH_SECRET
 //   VAULT_PATH        URL path of the lock screen, default "/vault"
 //   CANONICAL         site URL used for short-host redirects, e.g. "https://example.com"
 //   SHORT_HOSTS       comma-separated extra hostnames that redirect to CANONICAL
@@ -130,7 +131,7 @@ const configured = env => configProblem(env) === null;
 
 // ── sessions (HMAC-signed cookie listing the vaults it unlocks) ─────────────
 async function makeSession(env, vaults) {
-  const payload = b64url(enc.encode(JSON.stringify({ e: Date.now() + SESSION_SECONDS * 1000, v: vaults })));
+  const payload = b64url(enc.encode(JSON.stringify({ e: Date.now() + SESSION_SECONDS * 1000, v: vaults, s: String(env.SESSION_EPOCH || '') })));
   const sig = b64url(await hmac(env.AUTH_SECRET, payload));
   return `${payload}.${sig}`;
 }
@@ -150,6 +151,7 @@ async function getSession(request, env) {
     if (!safeEqual(expected, unb64url(token.slice(dot + 1)))) return null;
     const data = JSON.parse(new TextDecoder().decode(unb64url(payload)));
     if (typeof data.e !== 'number' || data.e < Date.now()) return null;
+    if (data.s !== String(env.SESSION_EPOCH || '')) return null;
     if (!Array.isArray(data.v) || !data.v.every(id => typeof id === 'string' && ID_RE.test(id))) return null;
     return { v: data.v };
   } catch {
@@ -288,9 +290,10 @@ function finalize(response, url, base) {
   const res = new Response(response.body, response);
   res.headers.set('X-Content-Type-Options', 'nosniff');
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.headers.set('Strict-Transport-Security', 'max-age=31536000');
+  res.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   res.headers.set('Content-Security-Policy', CSP);
+  res.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   const p = url.pathname;
   if (p === base || p.startsWith(base + '/') || p.startsWith('/_v/') || p.startsWith('/api/') || p.startsWith('/photo/')) {
     res.headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -327,6 +330,10 @@ export default {
       if (path === '/api/auth') {
         if (method !== 'POST') return finalize(json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' }), url, base);
         return finalize(await handleAuth(request, env), url, base);
+      }
+      if (path === '/api/logout') {
+        if (method !== 'POST') return finalize(json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' }), url, base);
+        return finalize(json({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) }), url, base);
       }
       if (path === '/api/session') {
         return finalize((await getSession(request, env)) ? json({ ok: true }) : json({ error: 'unauthorized' }, 401), url, base);
