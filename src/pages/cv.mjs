@@ -1,4 +1,4 @@
-import { esc, toggles, icons, nav, pill, share } from '../lib/layout.mjs';
+import { esc, toggles, icons, nav, pill, share, badge } from '../lib/layout.mjs';
 import { ICONS, LINK_ICON } from '../lib/icons.mjs';
 
 export default function cv(c) {
@@ -61,6 +61,7 @@ ${nav('cv', c)}
       <h2>${esc(v.groupsTitle || 'Work and training')}</h2>${v.groups.map(group).join('\n')}
     </section>${v.footer ? `\n    <footer>${v.footer}</footer>` : ''}
   </main>
+${badge(c)}
 
   <script src="/a11y.js"></script>
   <script src="/cv.js"></script>

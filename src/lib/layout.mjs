@@ -39,6 +39,14 @@ export const nav = (current, c) => {
   </nav>`;
 };
 
+// Small "Made with Nameplate" footer link, on by default; set "badge": false in site.config.json to remove it.
+// The mark is one colour (currentColor), so it follows light, dark and high-contrast themes.
+export const badge = c => c.badge === false ? '' : `
+  <footer class="made"><a href="https://nameplate.brwn.is" rel="noopener">
+    <svg viewBox="0 0 160 160" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M44 8h72a36 36 0 0 1 36 36v72a36 36 0 0 1-36 36H44a36 36 0 0 1-36-36V44A36 36 0 0 1 44 8zM54 52h52a28 28 0 0 1 0 56H54a28 28 0 0 1 0-56z"/><rect x="48" y="68" width="64" height="10" rx="5" fill="currentColor"/><rect x="48" y="86" width="38" height="6" rx="3" fill="currentColor" fill-opacity=".5"/></svg>
+    Made with Nameplate
+  </a></footer>`;
+
 // Social/contact pills: "email" is turned into a mailto: link.
 export const pill = (link, ICONS, LINK_ICON, withIcon = true) => {
   const href = link.icon === 'email' && !/^mailto:/.test(link.url) ? 'mailto:' + link.url : link.url;

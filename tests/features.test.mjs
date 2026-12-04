@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import worker from '../worker.js';
@@ -58,4 +58,17 @@ test('check finds demo text, missing alt text and missing images', () => {
   const bad = check(c, dir);
   assert.ok(bad.errors.some(e => /portraitAlt/.test(e)));
   assert.ok(bad.errors.some(e => /imageAlt/.test(e)) && bad.errors.some(e => /not found/.test(e)));
+});
+
+test('the Made with Nameplate badge is on by default and can be switched off', () => {
+  const build = badge => {
+    const dir = mkdtempSync(join(tmpdir(), 'np-'));
+    const cfg = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
+    if (badge === false) cfg.badge = false;
+    writeFileSync(join(dir, 'c.json'), JSON.stringify(cfg));
+    assert.equal(spawnSync('node', ['tools/build.mjs', '--config', join(dir, 'c.json'), '--out', join(dir, 'dist')], { encoding: 'utf8' }).status, 0);
+    return ['index.html', 'cv.html', 'projects.html', 'projects/example-app.html'].map(f => readFileSync(join(dir, 'dist', f), 'utf8'));
+  };
+  for (const page of build()) assert.match(page, /<footer class="made"><a href="https:\/\/nameplate\.brwn\.is"/);
+  for (const page of build(false)) assert.doesNotMatch(page, /class="made"/);
 });

@@ -1,4 +1,4 @@
-import { esc, toggles, icons, nav, pill, share } from '../lib/layout.mjs';
+import { esc, toggles, icons, nav, pill, share, badge } from '../lib/layout.mjs';
 import { ICONS, LINK_ICON } from '../lib/icons.mjs';
 
 export default function home(c) {
@@ -42,6 +42,7 @@ ${nav('home', c)}
       <img src="/headshot.jpg" alt="${esc(c.hero.portraitAlt || s.name)}" width="900" height="1350" fetchpriority="high" decoding="async" draggable="false">
     </div>
   </main>
+${badge(c)}
 
   <script src="/a11y.js"></script>
   <script src="/home.js"></script>

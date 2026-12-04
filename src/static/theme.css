@@ -248,3 +248,11 @@ body::before {
 [data-contrast="high"] .nav-pill { background: #fff; box-shadow: none; }
 [data-contrast="high"] .nav-pill::after { display: none; }
 [data-contrast="high"] .top-nav a[aria-current] { color: #000; }
+
+/* "Made with Nameplate" footer link (layout.mjs: badge) */
+.made { display: flex; justify-content: center; margin-top: 2.5rem; }
+.made a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem; border-radius: 50px; font-size: 0.78rem; color: var(--muted); text-decoration: none; opacity: 0.85; transition: color 0.18s, opacity 0.18s; }
+.made a:hover { color: var(--accent); opacity: 1; }
+.made svg { flex-shrink: 0; }
+[data-contrast="high"] .made a { color: var(--text); opacity: 1; text-decoration: underline; }
+@media print { .made { display: none; } }
