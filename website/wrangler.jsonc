@@ -1,0 +1,6 @@
+{
+  // The marketing site for Nameplate. Static assets only; deploy with `npx wrangler deploy` from this folder.
+  "name": "nameplate-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash" }
+}

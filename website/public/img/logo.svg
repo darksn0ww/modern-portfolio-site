@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" width="560" height="160" role="img" aria-label="Nameplate">
+  <style>.t{fill:#1a1a1a}.a{fill:#b04a2f}@media (prefers-color-scheme:dark){.t{fill:#f0f0ee}.a{fill:#e8896d}}</style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9674a"/><stop offset="1" stop-color="#a8402a"/></linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".84"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="144" height="144" rx="36" fill="url(#bg)"/>
+  <rect x="8" y="8" width="144" height="72" rx="36" fill="url(#sheen)"/>
+  <!-- the plate: a glass capsule with a name on it, like the selection oval in the site's nav -->
+  <rect x="26" y="52" width="108" height="56" rx="28" fill="#000" fill-opacity=".18" transform="translate(0 4)"/>
+  <rect x="26" y="52" width="108" height="56" rx="28" fill="url(#plate)"/>
+  <rect x="26.75" y="52.75" width="106.5" height="54.5" rx="27.25" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+  <rect x="48" y="68" width="64" height="10" rx="5" fill="#a8402a"/>
+  <rect x="48" y="86" width="38" height="6" rx="3" fill="#a8402a" fill-opacity=".38"/>
+  <g class="t" font-family="'Fraunces', Georgia, 'Times New Roman', serif">
+    <text x="184" y="106" font-size="76" font-weight="700" letter-spacing="-2">name<tspan class="a" fill="#b04a2f" font-style="italic" font-weight="400">plate</tspan></text>
+  </g>
+</svg>
