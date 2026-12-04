@@ -94,7 +94,7 @@ footer a { color: inherit; }
 
 @media print {
   body { padding: 0; background: #fff; color: #000; }
-  .top-nav, .pdf-btn, #pdfBtn, summary::after { display: none !important; }
+  .top-nav, #pdfBtn, summary::after { display: none !important; }
   details { border: none; background: none; }
   summary { padding-left: 0; font-weight: 700; }
   .cv { animation: none; }

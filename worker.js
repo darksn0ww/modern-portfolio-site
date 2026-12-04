@@ -349,9 +349,14 @@ export default {
       let page = PAGE_MAP[clean];
       if (clean === base) page = '/_v/index.html';
       else if (clean.startsWith(base + '/watch/') && clean.split('/').length === base.split('/').length + 2) page = '/_v/video.html';
-      const isPrivate = PRIVATE.has(page || path);
+      // Match private files on a normalised path (decoded, no doubled slashes, lower case), so a
+      // differently spelled URL can never slip past the check even if the asset layer accepts it.
+      let plain = path;
+      try { plain = decodeURIComponent(path); } catch { /* keep the raw path */ }
+      plain = plain.replace(/\/{2,}/g, '/').toLowerCase();
+      const isPrivate = PRIVATE.has(page || plain);
       if (isPrivate && !(await getSession(request, env))) {
-        if ((page || path) === '/_v/video.html') {
+        if ((page || plain) === '/_v/video.html') {
           return finalize(new Response(null, { status: 302, headers: { Location: base, 'Cache-Control': 'no-store' } }), url, base);
         }
         return finalize(new Response('Unauthorized', { status: 401, headers: { 'Cache-Control': 'no-store' } }), url, base);

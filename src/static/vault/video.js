@@ -10,7 +10,12 @@
 
   function notFound() {
     document.getElementById('videoTitle').textContent = 'Video not found';
-    player.innerHTML = '<p class="fallback">Choose a film from the <a href="' + base + '">gallery</a>.</p>';
+    var p = document.createElement('p'), a = document.createElement('a');
+    p.className = 'fallback';
+    a.href = base;
+    a.textContent = 'gallery';
+    p.append('Choose a film from the ', a, '.');
+    player.replaceChildren(p);
   }
 
   var vault;

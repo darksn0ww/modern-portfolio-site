@@ -24,6 +24,9 @@ need(c.site && c.site.name && /^https?:\/\//.test(c.site.url || ''), 'site.name 
 need(c.hero && Array.isArray(c.hero.nameLines), 'hero.nameLines must be a list');
 need(Array.isArray(c.links), 'links must be a list');
 need(!c.projects || (Array.isArray(c.projects.items) && c.projects.items.every(i => i.name && i.url)), 'projects needs an items list where every item has a name and a url');
+const webOrMail = u => typeof u === 'string' && /^(https?:\/\/|mailto:)/i.test(u);
+need(c.links.every(l => l.icon === 'email' || webOrMail(l.url)), 'every link needs an http(s) or mailto url (an "email" link may be a bare address)');
+need(!c.projects || c.projects.items.every(i => /^https?:\/\//i.test(i.url)), 'every project url must start with http:// or https://');
 need(c.cv && Array.isArray(c.cv.skills) && Array.isArray(c.cv.groups) && Array.isArray(c.cv.links), 'cv needs skills, groups and links lists');
 c.site.url = c.site.url.replace(/\/+$/, '');
 const vaultOn = !!(c.vault && c.vault.enabled);

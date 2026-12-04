@@ -141,3 +141,10 @@ test('short hosts forward to the main site; short links keep their targets', asy
   const own = await call('/go');
   assert.equal(own.headers.get('Location'), 'https://elsewhere.test/page');
 });
+
+test('oddly spelled URLs for private files still need a session', async () => {
+  for (const p of ['//_v/gallery.js', '/_v//gallery.js', '/_V/Gallery.js', '/_v/gallery%2Ejs', '/%5Fv/gallery.js']) {
+    assert.equal((await call(p)).status, 401, p);
+  }
+  assert.equal((await call('//_v/video.html')).status, 302);
+});

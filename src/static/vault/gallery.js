@@ -6,6 +6,9 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Only web links are followed from vault data (anything else, such as javascript:, becomes #).
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
+
 let VAULT = null; // { id, base, title, subtitle, film, galleries[] }
 
 const photoUrl = (key, file, thumb) =>
@@ -241,7 +244,7 @@ function renderLinkPanel(gallery) {
       </div>
       <h2>${esc(gallery.link.title || gallery.label)}</h2>
       <p>${esc(gallery.link.text || '')}</p>
-      <a href="${esc(gallery.link.url)}" target="_blank" rel="noopener noreferrer">
+      <a href="${esc(safeUrl(gallery.link.url))}" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
         ${esc(gallery.link.button || 'Open')}
       </a>
