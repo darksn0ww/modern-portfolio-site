@@ -33,7 +33,10 @@ cd nameplate
 npm install
 npm run demo        # see it locally first: open the URL it prints
 npm run setup       # guided setup: your details, then deploy
+npm run check       # before you go live: leftover demo text, alt text, big images
 ```
+
+Prefer to start in the browser? [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/darksn0ww/nameplate) copies the repo to your GitHub and deploys it to your Cloudflare account. Then edit `site.config.json` and push.
 
 `npm run setup` asks for your details, saves them and deploys the Worker, asking before each step that touches your Cloudflare account. Add `-- --dry-run` to see every step without changing anything.
 
@@ -45,10 +48,27 @@ npm run setup       # guided setup: your details, then deploy
 | Projects tab (cards with name, description, tech tags, link and optional `site` for a "Visit site" button and `image`/`imageAlt`; delete the `projects` section to hide the tab) | `projects` in `site.config.json` |
 | Fonts: `"modern"` (Inter + Fraunces) or `"system"` | `theme.fonts` in `site.config.json` |
 | Photo and logo | `src/static/headshot.jpg` (900x1350), `logo.svg`, `logo.png`, `favicon.ico`, `apple-touch-icon.png` |
+| A "Get in touch" button on the home page (a `mailto:` link with a prefilled subject, using your email link; delete the section to hide it) | `contact` in `site.config.json` |
+| A page for a project (give it `details`, a list of paragraphs, and optional `images` with `src` and `alt`; it appears at `/projects/<name>`) | `projects.items[]` in `site.config.json` |
+| Link-preview image for social posts (1200x630, made from your name and tagline; needs Chrome, Chromium or Edge installed) | `npm run og`, then rebuild |
+| Visitor stats without cookies: paste your [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) token | `ANALYTICS_TOKEN` in `[vars]` in `wrangler.toml` |
 | Worker name | `wrangler.toml` |
+| Check before you deploy: leftover demo text, missing alt text or images, heavy images | `npm run check` |
 | Colours and layout | `src/static/theme.css`, `home.css`, `cv.css` |
 
-After editing, `npm run build` regenerates `dist/` and `npm run deploy` publishes it. Links can use any of the built-in icons (email, instagram, x, facebook, steam, spotify, discord, linkedin); other links get a generic icon.
+The CV page prints cleanly (the "Download CV (PDF)" button opens the print dialog with everything expanded). After editing, `npm run build` regenerates `dist/` and `npm run deploy` publishes it. Links can use any of the built-in icons (email, instagram, x, facebook, steam, spotify, discord, linkedin); other links get a generic icon.
+
+## Settings (`[vars]` in `wrangler.toml`, all optional)
+
+The ones marked "Galleries" only matter if you turn on private galleries.
+
+| Name | Purpose |
+| --- | --- |
+| `ANALYTICS_TOKEN` | Cloudflare Web Analytics token. Adds its cookie-free script and allows only its two hosts in the CSP. |
+| `SESSION_EPOCH` | Galleries: change it to sign everyone out. |
+| `VAULT_PATH` | Galleries: URL of the lock screen. Default `/vault`: pick something of your own. |
+| `CANONICAL`, `SHORT_HOSTS` | Extra hostnames (comma separated) that redirect to your main site. |
+| `REDIRECTS` | JSON map of short links, e.g. `{"/hello":"https://example.com/cv"}`. |
 
 ## Optional: private galleries
 
@@ -68,15 +88,6 @@ To turn them on, set `vault.enabled` to `true` in `site.config.json` and run `np
 4. **Set the passwords** (also done by `npm run setup`, which suggests the ids listed in `vault.ids` in `site.config.json`; use `npm run setup -- --secrets` to change them later). Each vault needs a different password. Use a long passphrase: that plus the rate limit is what protects the vault.
 
 Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`, `<vault-id>/<gallery>/<file>`, `<vault-id>/thumbnails/<gallery>/<file>`.
-
-### Settings (`[vars]` in `wrangler.toml`, all optional)
-
-| Name | Purpose |
-| --- | --- |
-| `SESSION_EPOCH` | Galleries: change it to sign everyone out. |
-| `VAULT_PATH` | Galleries: URL of the lock screen. Default `/vault`: pick something of your own. |
-| `CANONICAL`, `SHORT_HOSTS` | Extra hostnames (comma separated) that redirect to your main site. |
-| `REDIRECTS` | JSON map of short links, e.g. `{"/hello":"https://example.com/cv"}`. |
 
 ### Secrets for galleries (set with `npm run setup`, or `wrangler secret put`)
 
@@ -101,7 +112,7 @@ The Worker adds these to every response it serves (see `finalize()` and `CSP` in
 
 | Header | Why |
 | --- | --- |
-| `Content-Security-Policy` | Only same-origin scripts and styles run, so injected script can't execute. YouTube thumbnails and the privacy-friendly YouTube embed are the only outside sources. |
+| `Content-Security-Policy` | Only same-origin scripts and styles run, so injected script can't execute. YouTube thumbnails and the privacy-friendly YouTube embed are the only outside sources, plus Cloudflare Web Analytics' two hosts if you set `ANALYTICS_TOKEN`. |
 | `Strict-Transport-Security` (with `includeSubDomains`) | Browsers only use HTTPS for your domain. |
 | `X-Content-Type-Options: nosniff` | Files are never treated as a different type from the one served. |
 | `Referrer-Policy: strict-origin-when-cross-origin` | Other sites only see your origin, not the page. |

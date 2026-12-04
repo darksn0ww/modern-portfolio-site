@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import home from '../src/pages/home.mjs';
 import cv from '../src/pages/cv.mjs';
-import projects from '../src/pages/projects.mjs';
+import projects, { projectPage, slugOf } from '../src/pages/projects.mjs';
 import lock from '../src/pages/lock.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,6 +27,9 @@ need(!c.projects || (Array.isArray(c.projects.items) && c.projects.items.every(i
 const webOrMail = u => typeof u === 'string' && /^(https?:\/\/|mailto:)/i.test(u);
 need(c.links.every(l => l.icon === 'email' || webOrMail(l.url)), 'every link needs an http(s) or mailto url (an "email" link may be a bare address)');
 need(!c.projects || c.projects.items.every(i => /^https?:\/\//i.test(i.url) && (!i.site || /^https?:\/\//i.test(i.site))), 'every project url (and optional site) must start with http:// or https://');
+const paged = c.projects ? c.projects.items.filter(i => Array.isArray(i.details) && i.details.length) : [];
+need(paged.every(i => /^[a-z0-9-]+$/.test(slugOf(i))), 'a project with details needs a slug of lowercase letters, digits and dashes (set "slug", or use a simpler name)');
+need(new Set(paged.map(slugOf)).size === paged.length, 'two projects with details have the same slug');
 need(c.cv && Array.isArray(c.cv.skills) && Array.isArray(c.cv.groups) && Array.isArray(c.cv.links), 'cv needs skills, groups and links lists');
 c.site.url = c.site.url.replace(/\/+$/, '');
 const vaultOn = !!(c.vault && c.vault.enabled);
@@ -56,9 +59,15 @@ if (assets) {
   cpSync(assets, out, { recursive: true });
 }
 
+// A share image (og.png, from `npm run og` or your own) is used for link previews when present.
+if (existsSync(join(out, 'og.png'))) c.site.ogImage = '/og.png';
 writeFileSync(join(out, 'index.html'), home(c));
 writeFileSync(join(out, 'cv.html'), cv(c));
 if (c.projects) writeFileSync(join(out, 'projects.html'), projects(c));
+if (paged.length) {
+  mkdirSync(join(out, 'projects'), { recursive: true });
+  for (const i of paged) writeFileSync(join(out, 'projects', slugOf(i) + '.html'), projectPage(c, i));
+}
 const m = c.manifest || {};
 writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({
   name: c.site.name,

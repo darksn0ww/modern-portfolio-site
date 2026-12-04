@@ -134,7 +134,11 @@
           "TypeScript",
           "Cloudflare Workers"
         ],
-        "url": "https://github.com/example/example-app"
+        "url": "https://github.com/example/example-app",
+        "details": [
+          "This page is optional. Give a project a \"details\" list in site.config.json and it gets its own page, like this one, while the card on the Projects tab links here.",
+          "Use it for the story behind the work: the problem, what you built, and what you learned. Each entry in the list is one paragraph. Add \"images\" with a src and alt text to show screenshots."
+        ]
       },
       {
         "name": "Example Library",
@@ -153,5 +157,9 @@
         "url": "https://github.com/example/example-tool"
       }
     ]
+  },
+  "contact": {
+    "label": "Get in touch",
+    "subject": "Hello from your website"
   }
 }

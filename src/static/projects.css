@@ -35,17 +35,26 @@
 .tech { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
 .tech li { font-size: 0.78rem; color: var(--accent); background: var(--pill-fill); box-shadow: inset 0 0 0 1px var(--pill-edge); border-radius: 50px; padding: 0.2rem 0.7rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
-.project .go { gap: 0.5rem; }
-.project .go.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.project .go.primary:hover { background: var(--accent); filter: brightness(1.08); color: var(--on-accent); }
-.project .go svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
-.project .go:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.go { gap: 0.5rem; }
+.go.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.go.primary:hover { background: var(--accent); filter: brightness(1.08); color: var(--on-accent); }
+.go svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.go:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .project a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.4rem; }
 
 @media (prefers-reduced-transparency: reduce) { .project { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 [data-contrast="high"] .project { background: var(--surface); border: 2px solid var(--text); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-contrast="high"] .shot { border: 2px solid var(--text); }
 [data-contrast="high"] .tech li { background: none; box-shadow: none; border: 1px solid var(--text); color: var(--text); }
-[data-contrast="high"] .project h2 a:hover, [data-contrast="high"] .project .go:hover { color: var(--text); }
-[data-contrast="high"] .project .go:hover { background: var(--surface); }
-[data-contrast="high"] .project .go.primary { background: #fff; border-color: #fff; color: #000; }
+[data-contrast="high"] .project h2 a:hover, [data-contrast="high"] .go:hover { color: var(--text); }
+[data-contrast="high"] .go:hover { background: var(--surface); }
+[data-contrast="high"] .go.primary { background: #fff; border-color: #fff; color: #000; }
+
+/* Project page (/projects/<slug>) */
+.crumb { margin: 1rem 0 0; font-size: 0.85rem; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--accent); }
+.detail .tech { margin-top: 1rem; }
+.prose { margin: 1.5rem 0 2rem; display: grid; gap: 1rem; font-size: 1.05rem; line-height: 1.7; }
+.prose .shot { aspect-ratio: auto; max-height: 28rem; object-fit: contain; }
+@media print { .crumb, .detail .actions { display: none; } }

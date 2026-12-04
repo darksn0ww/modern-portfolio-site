@@ -4,6 +4,12 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
 const SUN = '<path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/>';
 
+// og:image / twitter:image. build.mjs sets site.ogImage ("/og.png") when a share image exists; otherwise the headshot is used.
+export const share = s => `
+  <meta property="og:image" content="${esc(s.url + (s.ogImage || '/headshot.jpg'))}">
+  <meta name="twitter:card" content="${s.ogImage ? 'summary_large_image' : 'summary'}">
+  <meta name="twitter:image" content="${esc(s.url + (s.ogImage || '/headshot.jpg'))}">`;
+
 // Dark mode, high contrast and larger-text buttons (behaviour lives in a11y.js).
 export const toggles = () => `
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
