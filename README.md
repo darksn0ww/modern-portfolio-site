@@ -92,8 +92,29 @@ Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`,
 
 - Photos and `vault.json` are only served by the Worker, after the cookie is checked for that vault. Anyone with a vault's password sees that whole vault.
 - The session cookie is `__Host-`, HttpOnly, Secure, SameSite=Lax, HMAC-signed, lasts 14 days, and lists which vaults it unlocks. Set `SESSION_EPOCH` in `[vars]` to any new text (or rotate `AUTH_SECRET`) and redeploy to sign everyone out, for instance after removing a vault password. Going back to the main site from a vault ends the visitor's own session.
-- Login attempts are limited per IP by the `AUTH_LIMITER` binding in `wrangler.toml`. You can also add a Cloudflare WAF rate-limiting rule on `POST /api/auth`.
+- **Use long passphrases** for vaults (the setup script warns about passwords under 12 characters). A passphrase plus the rate limits below is what protects a vault.
+- Login attempts are limited per IP by the `AUTH_LIMITER` binding in `wrangler.toml`. That limit is per Cloudflare location, so also add a WAF rule: in the Cloudflare dashboard go to Security, WAF, Rate limiting rules, and match `POST` to path `/api/auth`, **5 requests per 10 seconds per IP**, action **Block**.
 - Never enable public access, or attach a custom domain, to the R2 bucket.
+
+### Security headers
+
+The Worker adds these to every response it serves (see `finalize()` and `CSP` in `worker.js`), so you get them without any setup:
+
+| Header | Why |
+| --- | --- |
+| `Content-Security-Policy` | Only same-origin scripts and styles run, so injected script can't execute. YouTube thumbnails and the privacy-friendly YouTube embed are the only outside sources. |
+| `Strict-Transport-Security` (with `includeSubDomains`) | Browsers only use HTTPS for your domain. |
+| `X-Content-Type-Options: nosniff` | Files are never treated as a different type from the one served. |
+| `Referrer-Policy: strict-origin-when-cross-origin` | Other sites only see your origin, not the page. |
+| `Permissions-Policy` | Camera, microphone, location and payment are off. |
+| `Cross-Origin-Opener-Policy: same-origin` | Pages opened from other sites can't reach your window. |
+| `X-Robots-Tag: noindex` | Added on the lock screen, vault pages and API, so they stay out of search. |
+
+What you need to do yourself:
+
+- **Don't weaken the CSP** when customising. Add inline scripts or styles as files in `src/static/` instead of adding `'unsafe-inline'`, and add an outside host only if you really need it.
+- **Anything served outside the Worker** (a second static site, a marketing page, GitHub Pages) needs its own headers. On Cloudflare static assets, put them in a `_headers` file, as in `website/public/_headers` on the `website` branch.
+- **Check the result** after deploying: `curl -sI https://your-site.example/ | grep -iE 'content-security|strict-transport|x-content-type|referrer|permissions|cross-origin'` should list all of them.
 
 ## Keeping your content private while the template stays public
 
