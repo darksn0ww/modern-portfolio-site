@@ -84,6 +84,8 @@ Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`,
 - `AUTH_SECRET`: a long random string that signs the session cookie.
 - `VAULT_PASSWORDS`: JSON such as `{"family":"a long passphrase","friends":["pass one","pass two"]}`.
 
+**Deploying through Cloudflare's Git integration (Workers Builds)?** The Worker's name in `wrangler.toml` must match the Worker the build is attached to, and the secrets must be set on that same Worker. Check with `npx wrangler secret list --name <worker>` and the Worker list in the Cloudflare dashboard.
+
 ## Security notes
 
 - Photos and `vault.json` are only served by the Worker, after the cookie is checked for that vault. Anyone with a vault's password sees that whole vault.
