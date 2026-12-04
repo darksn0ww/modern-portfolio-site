@@ -53,6 +53,7 @@ Prefer to start in the browser? [![Deploy to Cloudflare](https://deploy.workers.
 | Link-preview image for social posts (1200x630, made from your name and tagline; needs Chrome, Chromium or Edge installed) | `npm run og`, then rebuild |
 | Visitor stats without cookies: paste your [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) token | `ANALYTICS_TOKEN` in `[vars]` in `wrangler.toml` |
 | Worker name | `wrangler.toml` |
+| A small "Made with Nameplate" link in the footer of each page (on by default; set `"badge": false` to remove it) | `badge` in `site.config.json` |
 | Check before you deploy: leftover demo text, missing alt text or images, heavy images | `npm run check` |
 | Colours and layout | `src/static/theme.css`, `home.css`, `cv.css` |
 

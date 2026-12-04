@@ -1,4 +1,4 @@
-import { esc, toggles, icons, nav, share } from '../lib/layout.mjs';
+import { esc, toggles, icons, nav, share, badge } from '../lib/layout.mjs';
 import { ICONS } from '../lib/icons.mjs';
 
 // Optional Projects tab: hand-written cards from the "projects" section of site.config.json.
@@ -30,6 +30,7 @@ ${toggles()}
 ${nav('projects', c)}
 
 ${main}
+${badge(c)}
 
   <script src="/a11y.js"></script>
 </body>
