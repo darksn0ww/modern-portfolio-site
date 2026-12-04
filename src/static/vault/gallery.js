@@ -186,6 +186,7 @@ function buildTabs(GALLERIES) {
   // Selection oval: place it without animating, then let it slide on later switches
   movePill();
   requestAnimationFrame(() => pill.classList.remove('no-anim'));
+  tabBar.addEventListener('scroll', updateFades, { passive: true });
   new ResizeObserver(movePill).observe(tabBar); // keep the oval aligned if the text size or window changes
 
   // Photo tiles: click, Enter and Space all open the lightbox
@@ -221,6 +222,15 @@ function movePill() {
   if (!pill || !active) return;
   pill.style.width = active.offsetWidth + 'px';
   pill.style.transform = `translateX(${active.offsetLeft}px)`;
+  updateFades();
+}
+
+// Fade the end of the tab bar that has more tabs beyond it
+function updateFades() {
+  const bar = document.querySelector('.tab-bar');
+  if (!bar) return;
+  bar.classList.toggle('can-left', bar.scrollLeft > 2);
+  bar.classList.toggle('can-right', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
 }
 
 function renderLinkPanel(gallery) {

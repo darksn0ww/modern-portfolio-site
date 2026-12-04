@@ -307,26 +307,32 @@ body {
 /* ── Tabs ────────────────────────────────────────────────── */
 
 .tab-bar-wrap {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.25rem 1rem 1.25rem;
-  scroll-padding-inline: 1rem; /* keep the capsule's rounded ends visible when a tab scrolls into view */
+  padding: 0.25rem 0 1.25rem;
   margin-bottom: 0.75rem;
 }
 
-.tab-bar-wrap::-webkit-scrollbar { display: none; }
-
-/* Glass tab bar like the home nav: a capsule with one selection oval that slides */
+/* Glass tab bar like the home nav: a full-width capsule with one selection oval that slides.
+   The tabs scroll inside it, with soft fades at whichever end has more to show. */
 .tab-bar {
   position: relative;
   display: flex;
-  width: max-content;
-  margin-inline: auto;
+  box-sizing: border-box;
+  width: 100%;
+  justify-content: safe center;
   padding: 0.3rem;
   border-radius: 999px;
-  overflow: hidden; /* the oval's spring overshoot stays inside the capsule */
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding-inline: 1rem;
+  -webkit-overflow-scrolling: touch;
+  --fade-l: 0rem;
+  --fade-r: 0rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
 }
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab-bar.can-left { --fade-l: 2.5rem; }
+.tab-bar.can-right { --fade-r: 2.5rem; }
 
 .tab-pill {
   position: absolute;
@@ -360,6 +366,7 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   min-height: 2.5rem;
+  flex: none;
   padding: 0 1.1rem;
   transition: color 0.18s;
   white-space: nowrap;
