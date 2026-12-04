@@ -115,9 +115,17 @@ function vaultPasswords(env) {
   return Object.keys(out).length ? out : null;
 }
 
-function configured(env) {
-  return typeof env.AUTH_SECRET === 'string' && env.AUTH_SECRET.length >= 16 && vaultPasswords(env) !== null;
+// Why the Worker isn't ready to log anyone in, or null when it is. Never includes secret values.
+function configProblem(env) {
+  if (typeof env.AUTH_SECRET !== 'string') return 'AUTH_SECRET is missing';
+  if (env.AUTH_SECRET.length < 16) return 'AUTH_SECRET is shorter than 16 characters';
+  if (typeof env.VAULT_PASSWORDS !== 'string') return 'VAULT_PASSWORDS is missing';
+  if (!jsonVar(env.VAULT_PASSWORDS, null)) return 'VAULT_PASSWORDS is not a JSON object like {"vault-id":"password"}';
+  if (!vaultPasswords(env)) return 'VAULT_PASSWORDS has no valid vault (ids: lowercase letters, digits, dashes; non-empty passwords)';
+  return null;
 }
+
+const configured = env => configProblem(env) === null;
 
 // ── sessions (HMAC-signed cookie listing the vaults it unlocks) ─────────────
 async function makeSession(env, vaults) {
@@ -161,7 +169,11 @@ function sessionCookie(value, maxAge) {
 
 // ── /api/auth ───────────────────────────────────────────────────────────────
 async function handleAuth(request, env) {
-  if (!configured(env)) return json({ error: 'not_configured' }, 503);
+  const problem = configProblem(env);
+  if (problem) {
+    console.error('not configured:', problem); // visible in the Worker's logs, never sent to visitors
+    return json({ error: 'not_configured' }, 503);
+  }
 
   // Optional per-IP limit via a Workers Rate Limiting binding (see wrangler.toml). The same limit
   // can also be set as a WAF rate-limiting rule on POST /api/auth.

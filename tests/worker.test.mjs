@@ -37,6 +37,18 @@ test('an unconfigured Worker refuses logins and sessions', async () => {
   assert.equal((await call('/api/auth', { method: 'POST', body: '{"password":"x"}' }, bare)).status, 503);
 });
 
+test('a malformed VAULT_PASSWORDS is reported in the logs, not to visitors', async () => {
+  const logged = [];
+  const realError = console.error;
+  console.error = (...a) => logged.push(a.join(' '));
+  try {
+    const res = await call('/api/auth', { method: 'POST', body: '{"password":"x"}' }, { ...env, VAULT_PASSWORDS: 'just-a-password' });
+    assert.equal(res.status, 503);
+    assert.doesNotMatch(await res.text(), /VAULT_PASSWORDS/);
+  } finally { console.error = realError; }
+  assert.match(logged.join('\n'), /VAULT_PASSWORDS is not a JSON object/);
+});
+
 test('the password picks the vault; each vault gets its own data', async () => {
   const a = await cookieOf('correct horse');
   assert.equal((await (await call('/api/vault', { headers: { Cookie: a } })).json()).title, 'Alpha');
