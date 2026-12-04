@@ -26,7 +26,7 @@ export default function home(c) {
 </head>
 <body>
 ${toggles()}
-${nav('home', c.cv && c.cv.navLabel)}
+${nav('home', c)}
 
   <main class="hero">
     <div class="copy">

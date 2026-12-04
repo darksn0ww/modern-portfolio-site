@@ -1,0 +1,38 @@
+/* Projects tab: glass cards in a grid. Shares layout and pill styles with cv.css. */
+.phead { margin: 1rem 0 2rem; }
+.phead .about { margin-top: 0.75rem; color: var(--muted); font-size: 1.1rem; }
+
+.grid { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } .grid .project:first-child { grid-column: 1 / -1; } }
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.4rem;
+  border-radius: 1.5rem;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-drop);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  transition: transform 0.18s cubic-bezier(0.3, 1.35, 0.5, 1), border-color 0.18s;
+}
+.project:hover { transform: translateY(-2px); border-color: var(--pill-edge); }
+.project h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; padding: 0; border: 0; text-transform: none; color: var(--text); }
+.project h2 a { color: inherit; text-decoration: none; }
+.project h2 a:hover { color: var(--accent); }
+.blurb { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+.tech { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+.tech li { font-size: 0.78rem; color: var(--accent); background: var(--pill-fill); box-shadow: inset 0 0 0 1px var(--pill-edge); border-radius: 50px; padding: 0.2rem 0.7rem; }
+.project .go { margin-top: auto; gap: 0.5rem; }
+.project .go svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.project .go:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.project a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.4rem; }
+
+@media (prefers-reduced-transparency: reduce) { .project { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+[data-contrast="high"] .project { background: var(--surface); border: 2px solid var(--text); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-contrast="high"] .tech li { background: none; box-shadow: none; border: 1px solid var(--text); color: var(--text); }
+[data-contrast="high"] .project h2 a:hover, [data-contrast="high"] .project .go:hover { color: var(--text); }
+[data-contrast="high"] .project .go:hover { background: var(--surface); }

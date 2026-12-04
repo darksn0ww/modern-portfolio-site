@@ -38,6 +38,7 @@ const PRIVATE = new Set(['/_v/gallery.html', '/_v/gallery.js', '/_v/video.html',
 const PAGE_MAP = {
   '/':   '/index.html',
   '/cv': '/cv.html',
+  '/projects': '/projects.html',
 };
 
 // No inline scripts or styles anywhere: everything is a same-origin file.

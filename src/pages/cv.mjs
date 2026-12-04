@@ -32,7 +32,7 @@ export default function cv(c) {
 </head>
 <body>
 ${toggles()}
-${nav('cv', v.navLabel)}
+${nav('cv', c)}
 
   <main class="cv">
     <header class="chead">

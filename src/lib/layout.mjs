@@ -24,11 +24,14 @@ export const icons = () => `
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
 
-export const nav = (current, label) => `
-  <nav class="top-nav" aria-label="Site">
-    <a href="/"${current === 'home' ? ' aria-current="page"' : ''}>${current === 'home' ? '<span class="nav-pill" aria-hidden="true"></span>' : ''}Home</a>
-    <a href="/cv"${current === 'cv' ? ' aria-current="page"' : ''}>${current === 'cv' ? '<span class="nav-pill" aria-hidden="true"></span>' : ''}${esc(label || 'CV')}</a>
+// Tab bar. The Projects tab only appears when the config has a "projects" section.
+export const nav = (current, c) => {
+  const tab = (id, href, label) => `
+    <a href="${href}"${current === id ? ' aria-current="page"' : ''}>${current === id ? '<span class="nav-pill" aria-hidden="true"></span>' : ''}${esc(label)}</a>`;
+  return `
+  <nav class="top-nav" aria-label="Site">${tab('home', '/', 'Home')}${tab('cv', '/cv', (c.cv && c.cv.navLabel) || 'CV')}${c.projects ? tab('projects', '/projects', c.projects.navLabel || 'Projects') : ''}
   </nav>`;
+};
 
 // Social/contact pills: "email" is turned into a mailto: link.
 export const pill = (link, ICONS, LINK_ICON, withIcon = true) => {

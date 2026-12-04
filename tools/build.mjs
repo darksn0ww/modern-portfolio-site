@@ -8,6 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import home from '../src/pages/home.mjs';
 import cv from '../src/pages/cv.mjs';
+import projects from '../src/pages/projects.mjs';
 import lock from '../src/pages/lock.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +23,7 @@ const need = (cond, msg) => { if (!cond) { console.error(`site config: ${msg}`);
 need(c.site && c.site.name && /^https?:\/\//.test(c.site.url || ''), 'site.name and site.url (https://…) are required');
 need(c.hero && Array.isArray(c.hero.nameLines), 'hero.nameLines must be a list');
 need(Array.isArray(c.links), 'links must be a list');
+need(!c.projects || (Array.isArray(c.projects.items) && c.projects.items.every(i => i.name && i.url)), 'projects needs an items list where every item has a name and a url');
 need(c.cv && Array.isArray(c.cv.skills) && Array.isArray(c.cv.groups) && Array.isArray(c.cv.links), 'cv needs skills, groups and links lists');
 c.site.url = c.site.url.replace(/\/+$/, '');
 const vaultOn = !!(c.vault && c.vault.enabled);
@@ -53,6 +55,7 @@ if (assets) {
 
 writeFileSync(join(out, 'index.html'), home(c));
 writeFileSync(join(out, 'cv.html'), cv(c));
+if (c.projects) writeFileSync(join(out, 'projects.html'), projects(c));
 const m = c.manifest || {};
 writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({
   name: c.site.name,

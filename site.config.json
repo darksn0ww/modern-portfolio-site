@@ -40,6 +40,11 @@
       "url": "https://open.spotify.com/user/example"
     },
     {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/example"
+    },
+    {
       "label": "LinkedIn",
       "icon": "linkedin",
       "url": "https://linkedin.com/in/example"
@@ -101,7 +106,9 @@
   },
   "vault": {
     "enabled": true,
-    "ids": ["demo"],
+    "ids": [
+      "demo"
+    ],
     "lock": {
       "title": "Private gallery",
       "prompt": "Enter the password to continue.",
@@ -114,5 +121,37 @@
     "shortName": "Alex Example",
     "themeColor": "#1a1a1a",
     "backgroundColor": "#f8f8f6"
+  },
+  "projects": {
+    "navLabel": "Projects",
+    "title": "Projects",
+    "intro": "A few things I’ve built and kept going. Everything here is open source.",
+    "items": [
+      {
+        "name": "Example App",
+        "description": "A one-line description of your main project goes here: what it does and who it is for.",
+        "tech": [
+          "TypeScript",
+          "Cloudflare Workers"
+        ],
+        "url": "https://github.com/example/example-app"
+      },
+      {
+        "name": "Example Library",
+        "description": "A small, focused library other people can drop into their own work.",
+        "tech": [
+          "JavaScript"
+        ],
+        "url": "https://github.com/example/example-library"
+      },
+      {
+        "name": "Example Tool",
+        "description": "A command-line tool that saves you ten minutes a day.",
+        "tech": [
+          "Node.js"
+        ],
+        "url": "https://github.com/example/example-tool"
+      }
+    ]
   }
 }
