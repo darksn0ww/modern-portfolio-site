@@ -11,10 +11,13 @@ export default function projects(c) {
         <h2><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a></h2>
         <p class="blurb">${esc(i.description)}</p>${i.tech && i.tech.length ? `
         <ul class="tech" aria-label="Built with">${i.tech.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-        <a class="pill go" href="${esc(i.url)}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS.github}"/></svg>
-          ${esc(i.linkLabel || 'View on GitHub')}
-        </a>
+        <div class="actions">${i.site ? `
+          <a class="pill go primary" href="${esc(i.site)}" target="_blank" rel="noopener">${esc(i.siteLabel || 'Visit site')}<span aria-hidden="true">&nbsp;↗</span></a>` : ''}
+          <a class="pill go" href="${esc(i.url)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS.github}"/></svg>
+            ${esc(i.linkLabel || 'View on GitHub')}
+          </a>
+        </div>
         </div>
       </article>`;
   return `<!DOCTYPE html>

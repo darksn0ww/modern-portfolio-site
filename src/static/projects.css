@@ -34,7 +34,10 @@
 .blurb { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
 .tech { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
 .tech li { font-size: 0.78rem; color: var(--accent); background: var(--pill-fill); box-shadow: inset 0 0 0 1px var(--pill-edge); border-radius: 50px; padding: 0.2rem 0.7rem; }
-.project .go { margin-top: auto; gap: 0.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+.project .go { gap: 0.5rem; }
+.project .go.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.project .go.primary:hover { background: var(--accent); filter: brightness(1.08); color: var(--on-accent); }
 .project .go svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
 .project .go:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .project a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.4rem; }
@@ -45,3 +48,4 @@
 [data-contrast="high"] .tech li { background: none; box-shadow: none; border: 1px solid var(--text); color: var(--text); }
 [data-contrast="high"] .project h2 a:hover, [data-contrast="high"] .project .go:hover { color: var(--text); }
 [data-contrast="high"] .project .go:hover { background: var(--surface); }
+[data-contrast="high"] .project .go.primary { background: #fff; border-color: #fff; color: #000; }

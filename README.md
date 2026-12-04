@@ -47,7 +47,7 @@ npm run setup       # guided setup: your details, bucket, secrets, deploy
 | What | Where |
 | --- | --- |
 | Name, tagline, links, CV, lock-screen wording | `site.config.json` |
-| Projects tab (cards with name, description, tech tags, link and optional `image`/`imageAlt`; delete the `projects` section to hide the tab) | `projects` in `site.config.json` |
+| Projects tab (cards with name, description, tech tags, link and optional `site` for a "Visit site" button and `image`/`imageAlt`; delete the `projects` section to hide the tab) | `projects` in `site.config.json` |
 | Fonts: `"modern"` (Inter + Fraunces) or `"system"` | `theme.fonts` in `site.config.json` |
 | Photo and logo | `src/static/headshot.jpg` (900x1350), `logo.svg`, `logo.png`, `favicon.ico`, `apple-touch-icon.png` |
 | Worker name, bucket name, lock-screen path | `wrangler.toml` |
