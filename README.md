@@ -76,6 +76,7 @@ Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`,
 
 | Name | Purpose |
 | --- | --- |
+| `SESSION_EPOCH` | Optional. Change it to sign everyone out. |
 | `VAULT_PATH` | URL of the lock screen. Default `/vault`: pick something of your own. |
 | `CANONICAL`, `SHORT_HOSTS` | Extra hostnames (comma separated) that redirect to your main site. |
 | `REDIRECTS` | JSON map of short links, e.g. `{"/hello":"https://example.com/cv"}`. |
@@ -90,7 +91,7 @@ Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`,
 ## Security notes
 
 - Photos and `vault.json` are only served by the Worker, after the cookie is checked for that vault. Anyone with a vault's password sees that whole vault.
-- The session cookie is `__Host-`, HttpOnly, Secure, SameSite=Lax, HMAC-signed, lasts 14 days, and lists which vaults it unlocks. Rotate `AUTH_SECRET` to sign everyone out.
+- The session cookie is `__Host-`, HttpOnly, Secure, SameSite=Lax, HMAC-signed, lasts 14 days, and lists which vaults it unlocks. Set `SESSION_EPOCH` in `[vars]` to any new text (or rotate `AUTH_SECRET`) and redeploy to sign everyone out, for instance after removing a vault password. Vaults have a Lock button that ends the visitor's own session.
 - Login attempts are limited per IP by the `AUTH_LIMITER` binding in `wrangler.toml`. You can also add a Cloudflare WAF rate-limiting rule on `POST /api/auth`.
 - Never enable public access, or attach a custom domain, to the R2 bucket.
 
