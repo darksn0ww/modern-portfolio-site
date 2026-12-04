@@ -61,3 +61,22 @@ footer a:hover { color: var(--accent); }
   .phone { max-width: 14rem; margin: 0 auto; }
   section { padding-top: 3.5rem; }
 }
+
+.tablewrap { max-width: 56rem; margin: 2.5rem auto 0; border-radius: 1.4rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 1rem 1.25rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+thead th:nth-child(2) { color: var(--accent); }
+tbody th { font-weight: 700; white-space: nowrap; }
+td { color: var(--muted); }
+td:nth-child(2) { color: var(--text); }
+.faq { max-width: 44rem; margin: 2.5rem auto 0; display: grid; gap: .6rem; }
+.faq details { border-radius: 1.1rem; }
+.faq summary { padding: 1rem 1.25rem; min-height: 2.75rem; cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; }
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p { padding: 0 1.25rem 1.1rem; color: var(--muted); }
+.faq code { background: color-mix(in srgb, var(--text) 8%, transparent); padding: .1em .35em; border-radius: .35em; }
+@media (max-width: 640px) { tbody th { white-space: normal; } th, td { padding: .8rem; } }
