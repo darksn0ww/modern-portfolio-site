@@ -11,7 +11,13 @@ import { bucketName, r2Put, wrangler, project } from './lib/util.mjs';
 
 const PASSWORD = 'demo-password';
 const bucket = bucketName();
-if (!bucket) { console.error('no [[r2_buckets]] in wrangler.toml'); process.exit(1); }
+if (!bucket) {
+  // Galleries are off in this project: just build and run the site.
+  const b = spawnSync('node', [join(import.meta.dirname, 'build.mjs')], { stdio: 'inherit' });
+  if (b.status) process.exit(b.status);
+  wrangler(['dev'], { inherit: true });
+  process.exit(0);
+}
 
 // Local dev secrets (never overwrites an existing .dev.vars).
 const vars = join(project(), '.dev.vars');
