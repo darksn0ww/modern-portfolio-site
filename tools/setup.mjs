@@ -105,11 +105,13 @@ const worker = slug(await ask('Name for your Worker (becomes <name>.<your-subdom
 toml = toml.replace(/^name\s*=\s*".*"$/m, `name = "${worker}"`);
 
 // ── 4. Vault ───────────────────────────────────────────────────────────────
-step('4/6  Password-protected vaults (optional private galleries)');
-let vaultOn = await yes('Do you want vaults?', !!(cfg.vault && cfg.vault.enabled));
+step('4/6  Private galleries (optional)');
+say('Password-protected photo galleries, for example for a photographer sharing client galleries. Most portfolios do not need them.');
+let vaultOn = await yes('Add private galleries?', !!(cfg.vault && cfg.vault.enabled));
 cfg.vault = { ...(cfg.vault || {}), enabled: vaultOn };
 let bucket = bucketName(dir);
 if (vaultOn) {
+  toml = toml.replace(/^# (\[\[r2_buckets\]\]|binding = "PHOTOS"|bucket_name = )/gm, '$1');
   bucket = slug(await ask('Name for the private R2 bucket', bucket && bucket !== 'portfolio-vaults' ? bucket : `${worker}-vaults`));
   toml = toml.replace(/(\[\[r2_buckets\]\][^\[]*?bucket_name\s*=\s*)"[^"]*"/, `$1"${bucket}"`);
   setVar('VAULT_PATH', '/' + slug(await ask('Where should the lock screen live? Pick something of your own (not guessable is a bonus)', (toml.match(/VAULT_PATH\s*=\s*"\/([^"]+)"/) || [])[1] || 'vault')));

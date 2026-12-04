@@ -15,7 +15,7 @@ export function readToml(dir = project()) {
 }
 
 export function bucketName(dir = project()) {
-  const m = readToml(dir).match(/\[\[r2_buckets\]\][^\[]*?bucket_name\s*=\s*"([^"]+)"/);
+  const m = readToml(dir).match(/^\[\[r2_buckets\]\][^\[]*?bucket_name\s*=\s*"([^"]+)"/m);
   return m ? m[1] : null;
 }
 

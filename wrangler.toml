@@ -18,10 +18,11 @@ VAULT_PATH = "/vault"
 
 # PRIVATE bucket for the password-protected vaults: never enable public access on it.
 # Photos are only served by the Worker, after the session cookie has been checked.
-# Remove this block (and set vault.enabled to false in site.config.json) if you don't want vaults.
-[[r2_buckets]]
-binding = "PHOTOS"
-bucket_name = "portfolio-vaults"
+# Off by default: `npm run setup` switches it on when you choose private galleries.
+# To do it by hand, remove the leading "# " from the next three lines and set vault.enabled to true in site.config.json.
+# [[r2_buckets]]
+# binding = "PHOTOS"
+# bucket_name = "portfolio-vaults"
 
 # Optional: per-IP limit on login attempts (needs Wrangler 4.36+). 5 attempts a minute per location.
 [[ratelimits]]

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Nameplate is a fast, accessible, no-framework portfolio for Cloudflare Workers,<br>with private photo vaults that unlock with a password.</b>
+  <b>Nameplate is a fast, accessible, no-framework portfolio template for Cloudflare Workers.<br>One config file, a glass look in light and dark, and nothing to keep patched.</b>
 </p>
 
 <p align="center">
@@ -13,14 +13,9 @@
 
 - **One config file.** Your name, links, CV and wording live in `site.config.json`. The pages are generated from it.
 - **Looks good by default.** Self-hosted Inter and Fraunces fonts, light and dark themes, a floating glass nav, and high-contrast and larger-text buttons for accessibility.
-- **Private vaults.** Password-protected galleries (and films) kept in a private R2 bucket. Each vault has its own password, and the password someone types decides which vault opens, so the lock screen reveals nothing.
-- **Hard to break.** Strict Content-Security-Policy with no inline scripts, signed session cookies, login rate limiting, and tests.
+- **Hard to break.** Strict Content-Security-Policy with no inline scripts, a full set of security headers, and tests.
 - **No runtime dependencies.** The only dev dependency is Wrangler.
 
-<p align="center">
-  <img src="docs/screenshots/vault-lock.webp" alt="Vault lock screen" width="49%">
-  <img src="docs/screenshots/vault-gallery.webp" alt="Vault gallery" width="49%">
-</p>
 <p align="center">
   <img src="docs/screenshots/cv-light.webp" alt="CV page" width="68%">
   <img src="docs/screenshots/home-phone.webp" alt="Home page on a phone" width="29%">
@@ -36,28 +31,30 @@ You need [Node.js](https://nodejs.org) 20+ and a free [Cloudflare account](https
 git clone https://github.com/<you>/nameplate   # or use this repo as a template
 cd nameplate
 npm install
-npm run demo        # see it locally first: open the URL it prints, vault password is demo-password
-npm run setup       # guided setup: your details, bucket, secrets, deploy
+npm run demo        # see it locally first: open the URL it prints
+npm run setup       # guided setup: your details, then deploy
 ```
 
-`npm run setup` asks for your details, saves them, creates the private bucket, deploys the Worker, and sets your secrets, asking before each step that touches your Cloudflare account. Add `-- --dry-run` to see every step without changing anything.
+`npm run setup` asks for your details, saves them and deploys the Worker, asking before each step that touches your Cloudflare account. Add `-- --dry-run` to see every step without changing anything.
 
 ## Make it yours
 
 | What | Where |
 | --- | --- |
-| Name, tagline, links, CV, lock-screen wording | `site.config.json` |
+| Name, tagline, links, CV | `site.config.json` |
 | Projects tab (cards with name, description, tech tags, link and optional `site` for a "Visit site" button and `image`/`imageAlt`; delete the `projects` section to hide the tab) | `projects` in `site.config.json` |
 | Fonts: `"modern"` (Inter + Fraunces) or `"system"` | `theme.fonts` in `site.config.json` |
 | Photo and logo | `src/static/headshot.jpg` (900x1350), `logo.svg`, `logo.png`, `favicon.ico`, `apple-touch-icon.png` |
-| Worker name, bucket name, lock-screen path | `wrangler.toml` |
+| Worker name | `wrangler.toml` |
 | Colours and layout | `src/static/theme.css`, `home.css`, `cv.css` |
 
 After editing, `npm run build` regenerates `dist/` and `npm run deploy` publishes it. Links can use any of the built-in icons (email, instagram, x, facebook, steam, spotify, discord, linkedin); other links get a generic icon.
 
-## Vaults: private galleries
+## Optional: private galleries
 
-A vault is an id (like `family`) plus a folder in your **private** R2 bucket. You decide the wording, so nothing about it needs to appear in the public code.
+Nameplate is a portfolio first. If you also want password-protected photo galleries, for example a photographer sharing client galleries, the template includes them, switched off by default. Skip this section otherwise.
+
+To turn them on, set `vault.enabled` to `true` in `site.config.json` and run `npm run setup`: it adds the private R2 bucket, asks for the passwords and deploys. Each vault has its own password, and the password someone types decides which vault opens, so the lock screen reveals nothing. A vault is an id (like `family`) plus a folder in your **private** R2 bucket. You decide the wording, so nothing about it needs to appear in the public code.
 
 1. **Put photos in folders**, one folder per gallery: `photos/day-one/*.jpg`, `photos/day-two/*.jpg`.
 2. **Write the vault's `vault.json`** (copy `examples/vault.json`): title, galleries, optional film and link panels. This file lives in R2, not in git.
@@ -72,16 +69,16 @@ A vault is an id (like `family`) plus a folder in your **private** R2 bucket. Yo
 
 Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`, `<vault-id>/<gallery>/<file>`, `<vault-id>/thumbnails/<gallery>/<file>`.
 
-### Settings (`[vars]` in `wrangler.toml`)
+### Settings (`[vars]` in `wrangler.toml`, all optional)
 
 | Name | Purpose |
 | --- | --- |
-| `SESSION_EPOCH` | Optional. Change it to sign everyone out. |
-| `VAULT_PATH` | URL of the lock screen. Default `/vault`: pick something of your own. |
+| `SESSION_EPOCH` | Galleries: change it to sign everyone out. |
+| `VAULT_PATH` | Galleries: URL of the lock screen. Default `/vault`: pick something of your own. |
 | `CANONICAL`, `SHORT_HOSTS` | Extra hostnames (comma separated) that redirect to your main site. |
 | `REDIRECTS` | JSON map of short links, e.g. `{"/hello":"https://example.com/cv"}`. |
 
-### Secrets (set with `npm run setup`, or `wrangler secret put`)
+### Secrets for galleries (set with `npm run setup`, or `wrangler secret put`)
 
 - `AUTH_SECRET`: a long random string that signs the session cookie.
 - `VAULT_PASSWORDS`: JSON such as `{"family":"a long passphrase","friends":["pass one","pass two"]}`.
@@ -89,6 +86,8 @@ Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`,
 **Deploying through Cloudflare's Git integration (Workers Builds)?** The Worker's name in `wrangler.toml` must match the Worker the build is attached to, and the secrets must be set on that same Worker. Check with `npx wrangler secret list --name <worker>` and the Worker list in the Cloudflare dashboard.
 
 ## Security notes
+
+The first two points and the rate limit apply only if you enable private galleries.
 
 - Photos and `vault.json` are only served by the Worker, after the cookie is checked for that vault. Anyone with a vault's password sees that whole vault.
 - The session cookie is `__Host-`, HttpOnly, Secure, SameSite=Lax, HMAC-signed, lasts 14 days, and lists which vaults it unlocks. Set `SESSION_EPOCH` in `[vars]` to any new text (or rotate `AUTH_SECRET`) and redeploy to sign everyone out, for instance after removing a vault password. Going back to the main site from a vault ends the visitor's own session.
@@ -131,7 +130,7 @@ with `main = "template/worker.js"` in your `wrangler.toml`. The tools (`setup`, 
 ```bash
 npm test        # worker tests (Node's built-in runner)
 npm run build   # site.config.json -> dist/
-npm run demo    # local demo with a generated vault (first run takes about a minute)
+npm run demo    # local demo of the site (with a demo vault if galleries are enabled)
 ```
 
 ```
