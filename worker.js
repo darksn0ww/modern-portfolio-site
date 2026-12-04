@@ -11,6 +11,8 @@
 //   VAULT_PATH        URL path of the lock screen, default "/vault"
 //   CANONICAL         site URL used for short-host redirects, e.g. "https://example.com"
 //   SHORT_HOSTS       comma-separated extra hostnames that redirect to CANONICAL
+//   ANALYTICS_TOKEN   optional: Cloudflare Web Analytics token (32 hex characters). Adds the cookie-free beacon to pages
+//                     and allows only its two hosts in the Content-Security-Policy.
 //   REDIRECTS         JSON object of short links, e.g. {"/gc":"https://example.com/somewhere"}
 //
 // Photos live in R2 under <vault-id>/..., and are only served through /photo/<vault-id>/... after
@@ -43,13 +45,15 @@ const PAGE_MAP = {
 };
 
 // No inline scripts or styles anywhere: everything is a same-origin file.
-const CSP = [
+// The two Cloudflare Web Analytics hosts are only allowed when ANALYTICS_TOKEN is set.
+const analyticsToken = env => (/^[a-f0-9]{32}$/i.test(env.ANALYTICS_TOKEN || '') ? env.ANALYTICS_TOKEN : null);
+const csp = env => [
   "default-src 'self'",
-  "script-src 'self'",
+  analyticsToken(env) ? "script-src 'self' https://static.cloudflareinsights.com" : "script-src 'self'",
   "style-src 'self'",
   "img-src 'self' data: https://img.youtube.com https://i.ytimg.com",
   "frame-src https://www.youtube-nocookie.com",
-  "connect-src 'self'",
+  analyticsToken(env) ? "connect-src 'self' https://cloudflareinsights.com" : "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
@@ -286,13 +290,20 @@ async function handlePhoto(request, env, key, download) {
 }
 
 // ── response hardening ──────────────────────────────────────────────────────
-function finalize(response, url, base) {
-  const res = new Response(response.body, response);
+async function harden(response, url, base, env) {
+  let body = response.body;
+  const token = analyticsToken(env);
+  if (token && (response.headers.get('Content-Type') || '').startsWith('text/html')) {
+    const beacon = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${token}"}'></script></body>`;
+    body = (await response.text()).replace('</body>', beacon);
+  }
+  const res = new Response(body, response);
+  res.headers.delete('Content-Length');
   res.headers.set('X-Content-Type-Options', 'nosniff');
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
-  res.headers.set('Content-Security-Policy', CSP);
+  res.headers.set('Content-Security-Policy', csp(env));
   res.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   const p = url.pathname;
   if (p === base || p.startsWith(base + '/') || p.startsWith('/_v/') || p.startsWith('/api/') || p.startsWith('/photo/')) {
@@ -308,6 +319,7 @@ export default {
     const path = url.pathname;
     const method = request.method;
     const base = vaultPath(env);
+    const finalize = (response, u, b) => harden(response, u, b, env);
     const redirects = jsonVar(env.REDIRECTS, {});
     const shortHosts = new Set(String(env.SHORT_HOSTS || '').split(',').map(h => h.trim()).filter(Boolean));
 
@@ -354,6 +366,7 @@ export default {
       }
       const clean = path.length > 1 ? path.replace(/\/$/, '') : path;
       let page = PAGE_MAP[clean];
+      if (/^\/projects\/[a-z0-9-]+$/.test(clean)) page = clean + '.html'; // project pages, see projects.mjs
       if (clean === base) page = '/_v/index.html';
       else if (clean.startsWith(base + '/watch/') && clean.split('/').length === base.split('/').length + 2) page = '/_v/video.html';
       // Match private files on a normalised path (decoded, no doubled slashes, lower case), so a

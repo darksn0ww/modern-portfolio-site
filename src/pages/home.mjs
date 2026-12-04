@@ -1,9 +1,13 @@
-import { esc, toggles, icons, nav, pill } from '../lib/layout.mjs';
+import { esc, toggles, icons, nav, pill, share } from '../lib/layout.mjs';
 import { ICONS, LINK_ICON } from '../lib/icons.mjs';
 
 export default function home(c) {
   const s = c.site;
   const title = esc(s.name);
+  // Optional "Get in touch" button: a mailto: link with a prefilled subject, using your email link.
+  const mail = c.contact && (c.links.find(l => l.icon === 'email') || {}).url;
+  const contact = mail ? `
+        <a class="pill hl" href="mailto:${esc(mail.replace(/^mailto:/, ''))}?subject=${encodeURIComponent(c.contact.subject || '')}">${esc(c.contact.label || 'Get in touch')}</a>` : '';
   return `<!DOCTYPE html>
 <html lang="${esc(s.lang || 'en')}" data-theme="light">
 <head>
@@ -13,11 +17,8 @@ export default function home(c) {
   <meta name="description" content="${esc(s.description)}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${esc(s.tagline)}">
-  <meta property="og:image" content="${esc(s.url)}/headshot.jpg">
   <meta property="og:url" content="${esc(s.url)}">
-  <meta property="og:type" content="profile">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="${esc(s.url)}/headshot.jpg">
+  <meta property="og:type" content="profile">${share(s)}
   <link rel="manifest" href="/site.webmanifest">${icons()}
   <script src="/theme-init.js"></script>
   <link rel="stylesheet" href="/theme.css">
@@ -33,7 +34,7 @@ ${nav('home', c)}
       <p class="hello">${esc(c.hero.greeting)}</p>
       <h1 class="big">${c.hero.nameLines.map(esc).join('<br>')}</h1>
       <p class="lede">${esc(s.tagline)}</p>
-      <nav class="links" aria-label="Find me online">
+      <nav class="links" aria-label="Find me online">${contact}
         ${c.links.map(l => pill(l, ICONS, LINK_ICON)).join('\n        ')}
       </nav>
     </div>

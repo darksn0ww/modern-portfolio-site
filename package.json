@@ -7,9 +7,11 @@
   "license": "MIT",
   "scripts": {
     "setup": "node tools/setup.mjs",
+    "check": "node tools/check.mjs",
+    "og": "node tools/og.mjs",
     "demo": "node tools/demo.mjs",
     "build": "node tools/build.mjs",
-    "test": "node --test tests/worker.test.mjs",
+    "test": "node --test",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "vault:upload": "node tools/vault-upload.mjs"

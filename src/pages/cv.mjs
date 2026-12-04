@@ -1,4 +1,4 @@
-import { esc, toggles, icons, nav, pill } from '../lib/layout.mjs';
+import { esc, toggles, icons, nav, pill, share } from '../lib/layout.mjs';
 import { ICONS, LINK_ICON } from '../lib/icons.mjs';
 
 export default function cv(c) {
@@ -20,10 +20,8 @@ export default function cv(c) {
   <meta name="description" content="${esc(v.description)}">
   <meta property="og:title" content="${esc(s.name)} — ${esc(v.navLabel)}">
   <meta property="og:description" content="${esc(s.tagline)}">
-  <meta property="og:image" content="${esc(s.url)}/headshot.jpg">
   <meta property="og:url" content="${esc(s.url)}/cv">
-  <meta property="og:type" content="profile">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:type" content="profile">${share(s)}
   <link rel="manifest" href="/site.webmanifest">${icons()}
   <script src="/theme-init.js"></script>
   <link rel="stylesheet" href="/theme.css">
