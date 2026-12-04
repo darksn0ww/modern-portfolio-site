@@ -1,7 +1,7 @@
 {
-  "name": "modern-portfolio-site",
+  "name": "nameplate",
   "version": "1.0.0",
-  "description": "A fast, accessible portfolio site on Cloudflare Workers, with optional password-protected photo vaults in R2.",
+  "description": "Nameplate: a fast, accessible portfolio site on Cloudflare Workers, with optional password-protected photo vaults in R2.",
   "private": false,
   "type": "module",
   "license": "MIT",

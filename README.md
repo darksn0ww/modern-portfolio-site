@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/logo.svg" alt="modern portfolio site" width="420">
+  <img src="docs/logo.svg" alt="Nameplate" width="420">
 </p>
 
 <p align="center">
-  <b>A fast, accessible, no-framework portfolio for Cloudflare Workers,<br>with private photo vaults that unlock with a password.</b>
+  <b>Nameplate is a fast, accessible, no-framework portfolio for Cloudflare Workers,<br>with private photo vaults that unlock with a password.</b>
 </p>
 
 <p align="center">
@@ -33,8 +33,8 @@ The demo content is a fictional person ("Alex Example"). Everything is yours to 
 You need [Node.js](https://nodejs.org) 20+ and a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
 
 ```bash
-git clone https://github.com/<you>/modern-portfolio-site   # or use this repo as a template
-cd modern-portfolio-site
+git clone https://github.com/<you>/nameplate   # or use this repo as a template
+cd nameplate
 npm install
 npm run demo        # see it locally first: open the URL it prints, vault password is demo-password
 npm run setup       # guided setup: your details, bucket, secrets, deploy

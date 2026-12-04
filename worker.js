@@ -1,4 +1,4 @@
-// Modern portfolio site: a Cloudflare Worker that serves the static site from ./dist and adds
+// Nameplate: a Cloudflare Worker that serves the static site from ./dist and adds
 // password-protected "vaults" (private photo galleries stored in a PRIVATE R2 bucket).
 //
 // Secrets (set with `wrangler secret put`, never commit them):
