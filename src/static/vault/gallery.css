@@ -14,13 +14,17 @@ body {
   align-items: center;
   justify-content: center;
   padding: 2rem;
+  background: radial-gradient(ellipse 60% 45% at 50% 42%, var(--pill-fill), transparent 70%);
   animation: fadeUp 0.5s ease both;
 }
 
 .lock-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-drop);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border-radius: 1.5rem;
   padding: 2.5rem 2rem;
   width: 100%;
   max-width: 22rem;
@@ -34,12 +38,13 @@ body {
 .lock-icon {
   width: 3rem;
   height: 3rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  background: var(--pill-fill);
+  box-shadow: inset 0 1px 0.5px var(--pill-rim), inset 0 0 0 1px var(--pill-edge);
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .lock-icon svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
@@ -62,9 +67,9 @@ body {
 }
 
 .lock-form input {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
   color: var(--text);
   font-size: 0.9rem;
   font-family: inherit;
@@ -74,24 +79,27 @@ body {
   transition: border-color 0.18s;
 }
 
-.lock-form input:focus { border-color: var(--accent); }
+.lock-form input:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--pill-fill); }
 
 .lock-form input::placeholder { color: var(--muted); }
 
 .lock-form button {
-  background: var(--text);
-  border: none;
-  border-radius: 50px;
-  color: var(--bg);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-drop);
+  border-radius: 999px;
+  color: var(--text);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   padding: 0.75rem;
   cursor: pointer;
-  transition: background 0.18s, color 0.18s;
+  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
 
-.lock-form button:hover { background: var(--accent); color: var(--on-accent); }
+.lock-form button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+.lock-form button:active { transform: scale(0.97); }
+.lock-form button:focus-visible, .request-toggle:focus-visible, .back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .lock-error {
   font-size: 0.8rem;
@@ -117,14 +125,13 @@ body {
 .request-toggle {
   background: none;
   border: none;
-  color: var(--text);
+  color: var(--accent);
   cursor: pointer;
   font-family: inherit;
   font-size: inherit;
   font-weight: 500;
   padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
   transition: color 0.18s;
 }
 
@@ -139,9 +146,9 @@ body {
 }
 
 .request-form input {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
   color: var(--text);
   font-size: 0.9rem;
   font-family: inherit;
@@ -151,14 +158,14 @@ body {
   transition: border-color 0.18s;
 }
 
-.request-form input:focus { border-color: var(--accent); }
+.request-form input:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--pill-fill); }
 
 .request-form input::placeholder { color: var(--muted); }
 
 .request-form button {
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 50px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
   color: var(--text);
   font-family: inherit;
   font-size: 0.9rem;
@@ -168,7 +175,7 @@ body {
   transition: border-color 0.18s, color 0.18s;
 }
 
-.request-form button:hover { border-color: var(--accent); color: var(--accent); }
+.request-form button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 .request-sent {
   font-size: 0.8rem;
@@ -303,7 +310,8 @@ body {
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: 0.25rem 0.25rem 1.25rem;
+  padding: 0.25rem 1rem 1.25rem;
+  scroll-padding-inline: 1rem; /* keep the capsule's rounded ends visible when a tab scrolls into view */
   margin-bottom: 0.75rem;
 }
 
@@ -317,6 +325,7 @@ body {
   margin-inline: auto;
   padding: 0.3rem;
   border-radius: 999px;
+  overflow: hidden; /* the oval's spring overshoot stays inside the capsule */
 }
 
 .tab-pill {
@@ -712,7 +721,7 @@ body {
 .video-card .play-btn svg { box-sizing: border-box; }
 
 @media (prefers-reduced-transparency: reduce) {
-  .tab-bar, .slideshow-btn, .gallery-header .header-back { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tab-bar, .slideshow-btn, .gallery-header .header-back, .lock-card, .lock-form input, .lock-form button, .request-form input, .request-form button { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .lb-btn, .lb-download, .lb-pause, .lb-counter, .video-card .play-btn svg {
     background: rgba(30, 30, 30, 0.9); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
@@ -727,7 +736,14 @@ body {
 [data-contrast="high"] .video-card .play-btn svg {
   background: #000; border: 2px solid #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
 }
-[data-contrast="high"] .lock-form input:focus { border-color: var(--text); }
+[data-contrast="high"] .lock-screen { background: none; }
+[data-contrast="high"] .lock-card, [data-contrast="high"] .lock-form input, [data-contrast="high"] .lock-form button,
+[data-contrast="high"] .request-form input, [data-contrast="high"] .request-form button {
+  background: var(--surface); border: 2px solid var(--text); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+[data-contrast="high"] .lock-icon { background: none; box-shadow: none; border: 2px solid var(--text); color: var(--text); }
+[data-contrast="high"] .request-toggle { color: var(--text); text-decoration: underline; }
+[data-contrast="high"] .lock-form input:focus-visible, [data-contrast="high"] .request-form input:focus-visible { border-color: var(--text); box-shadow: none; }
 [data-contrast="high"] .lock-form button:hover, [data-contrast="high"] .link-panel a:hover { background: var(--text); color: var(--bg); opacity: 0.82; }
 [data-contrast="high"] .request-toggle:hover, [data-contrast="high"] .back-link:hover,
 [data-contrast="high"] .header-back:hover, [data-contrast="high"] .meta-link:hover { color: var(--text); }
