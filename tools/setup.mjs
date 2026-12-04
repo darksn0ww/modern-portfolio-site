@@ -148,5 +148,9 @@ say(`  • Add photos to a vault:   node tools/vault-upload.mjs <vault-id> <phot
     (copy examples/vault.json for the title and galleries)
   • Use your own domain:     Cloudflare dashboard, Workers & Pages, ${worker}, Settings, Domains & Routes
   • Try it locally first:    npm run demo
-  • Add a rate-limit rule:   Cloudflare dashboard, Security, WAF, Rate limiting rules, POST /api/auth`);
+  • Add a rate-limit rule:   Cloudflare dashboard, Security, WAF, Rate limiting rules:
+    POST /api/auth, 5 requests per 10 seconds per IP, action Block
+  • Use long passphrases for vaults, and don't weaken the Content-Security-Policy when customising
+  • Check the security headers: curl -sI ${url}/ | grep -iE 'content-security|strict-transport|x-content-type|referrer|permissions|cross-origin'
+  • Details: README, "Security notes"`);
 rl.close();
