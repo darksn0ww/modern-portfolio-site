@@ -363,9 +363,9 @@ $('lbClose').addEventListener('click', closeLightbox);
 $('lbPrev').addEventListener('click', () => nudge(-1));
 $('lbNext').addEventListener('click', () => nudge(1));
 $('slideshowBtn').addEventListener('click', startSlideshow);
-$('lockBtn').addEventListener('click', async () => {
-  await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
-  location.reload();
+// Leaving for the main site ends this visitor's session, so the next person on a shared device starts locked.
+$('siteLink').addEventListener('click', () => {
+  fetch('/api/logout', { method: 'POST', credentials: 'same-origin', keepalive: true }).catch(() => {});
 });
 $('lbPause').addEventListener('click', toggleSlideshowPause);
 lbEl.addEventListener('click', e => { if (e.target === lbEl) closeLightbox(); });
