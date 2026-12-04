@@ -19,7 +19,7 @@
   transition: transform 0.18s cubic-bezier(0.3, 1.35, 0.5, 1), border-color 0.18s;
 }
 .pbody { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; flex: 1; padding: 0 0.65rem; }
-.shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 1rem; border: 1px solid var(--glass-edge); background: var(--border); }
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 1rem; border: 1px solid var(--glass-edge); background: var(--border); }
 .project:not(:has(.shot)) { padding: 1.4rem; }
 .project:not(:has(.shot)) .pbody { padding: 0; }
 @media (min-width: 40rem) {
