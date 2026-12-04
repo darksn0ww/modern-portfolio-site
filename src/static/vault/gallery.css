@@ -302,8 +302,6 @@ body {
 
 .gallery-header .header-back:hover { color: var(--accent); }
 
-.gallery-header button.header-back { font: inherit; font-size: 0.8rem; cursor: pointer; margin-left: 0.5rem; }
-
 .gallery-header .header-back svg { width: 0.7rem; height: 0.7rem; fill: currentColor; }
 
 /* ── Tabs ────────────────────────────────────────────────── */
