@@ -5,7 +5,9 @@ import { ICONS } from '../lib/icons.mjs';
 export default function projects(c) {
   const s = c.site, p = c.projects;
   const card = i => `
-      <article class="project">
+      <article class="project">${i.image ? `
+        <img class="shot" src="${esc(i.image)}" alt="${esc(i.imageAlt || '')}" width="1000" height="625" loading="lazy" decoding="async">` : ''}
+        <div class="pbody">
         <h2><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a></h2>
         <p class="blurb">${esc(i.description)}</p>${i.tech && i.tech.length ? `
         <ul class="tech" aria-label="Built with">${i.tech.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -13,6 +15,7 @@ export default function projects(c) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS.github}"/></svg>
           ${esc(i.linkLabel || 'View on GitHub')}
         </a>
+        </div>
       </article>`;
   return `<!DOCTYPE html>
 <html lang="${esc(s.lang || 'en')}" data-theme="light">

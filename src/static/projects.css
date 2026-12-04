@@ -8,9 +8,8 @@
 .project {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1.4rem;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem 1.4rem;
   border-radius: 1.5rem;
   background: var(--glass-fill);
   border: 1px solid var(--glass-edge);
@@ -18,6 +17,15 @@
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
   backdrop-filter: blur(24px) saturate(1.5);
   transition: transform 0.18s cubic-bezier(0.3, 1.35, 0.5, 1), border-color 0.18s;
+}
+.pbody { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; flex: 1; padding: 0 0.65rem; }
+.shot { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 1rem; border: 1px solid var(--glass-edge); background: var(--border); }
+.project:not(:has(.shot)) { padding: 1.4rem; }
+.project:not(:has(.shot)) .pbody { padding: 0; }
+@media (min-width: 40rem) {
+  .project:first-child:has(.shot) { flex-direction: row; align-items: center; gap: 1.5rem; padding: 0.75rem 1.4rem 0.75rem 0.75rem; }
+  .project:first-child .shot { width: 52%; flex: none; }
+  .project:first-child .pbody { padding: 0.5rem 0; align-self: center; flex: 1; }
 }
 .project:hover { transform: translateY(-2px); border-color: var(--pill-edge); }
 .project h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; padding: 0; border: 0; text-transform: none; color: var(--text); }
@@ -33,6 +41,7 @@
 
 @media (prefers-reduced-transparency: reduce) { .project { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 [data-contrast="high"] .project { background: var(--surface); border: 2px solid var(--text); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-contrast="high"] .shot { border: 2px solid var(--text); }
 [data-contrast="high"] .tech li { background: none; box-shadow: none; border: 1px solid var(--text); color: var(--text); }
 [data-contrast="high"] .project h2 a:hover, [data-contrast="high"] .project .go:hover { color: var(--text); }
 [data-contrast="high"] .project .go:hover { background: var(--surface); }
