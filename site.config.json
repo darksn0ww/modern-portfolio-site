@@ -101,6 +101,7 @@
   },
   "vault": {
     "enabled": true,
+    "ids": ["demo"],
     "lock": {
       "title": "Private gallery",
       "prompt": "Enter the password to continue.",

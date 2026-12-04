@@ -47,8 +47,11 @@ async function secrets() {
   say('AUTH_SECRET signs the login cookie. VAULT_PASSWORDS maps each vault to its password(s).');
   say('Changing AUTH_SECRET signs everyone out. Passwords you type are not shown again: save them somewhere safe.\n');
   const vaults = {};
+  // Suggested ids come from "vault.ids" in site.config.json (optional); otherwise you type them.
+  const suggested = (cfg.vault && Array.isArray(cfg.vault.ids)) ? cfg.vault.ids : [];
   while (true) {
-    const id = (await ask('Vault id (lowercase letters, digits, dashes; blank to finish)', Object.keys(vaults).length ? '' : 'family')).toLowerCase();
+    const next = suggested[Object.keys(vaults).length] || '';
+    const id = (await ask('Vault id: the folder name its photos live under in the bucket (lowercase letters, digits, dashes; blank to finish)', next)).toLowerCase();
     if (!id) break;
     if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) { say('  Use lowercase letters, digits and dashes only.'); continue; }
     let pw = await ask(`  Password for "${id}" (blank = generate a strong one)`);

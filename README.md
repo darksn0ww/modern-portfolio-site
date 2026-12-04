@@ -67,7 +67,7 @@ A vault is an id (like `family`) plus a folder in your **private** R2 bucket. Yo
    ```
 
    This makes thumbnails (macOS `sips` or ImageMagick), writes the manifest and uploads everything to `family/` in the bucket. Re-run any time.
-4. **Set the passwords** (also done by `npm run setup`; use `npm run setup -- --secrets` to change them later). Each vault needs a different password. Use a long passphrase: that plus the rate limit is what protects the vault.
+4. **Set the passwords** (also done by `npm run setup`, which suggests the ids listed in `vault.ids` in `site.config.json`; use `npm run setup -- --secrets` to change them later). Each vault needs a different password. Use a long passphrase: that plus the rate limit is what protects the vault.
 
 Bucket layout, for reference: `<vault-id>/vault.json`, `<vault-id>/photos.json`, `<vault-id>/<gallery>/<file>`, `<vault-id>/thumbnails/<gallery>/<file>`.
 
