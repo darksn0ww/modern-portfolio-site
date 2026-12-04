@@ -1,0 +1,45 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.header-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition: color 0.18s;
+}
+.header-back:hover { color: var(--accent); }
+.header-back svg { width: 0.7rem; height: 0.7rem; fill: currentColor; }
+
+.branding { text-align: center; margin-bottom: 1.75rem; }
+.branding h1 { font-size: 1.75rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.3rem; }
+.branding .date { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+.branding h2 { font-size: 1rem; font-weight: 600; color: var(--text); }
+
+main { width: min(860px, 100%); animation: fadeUp 0.5s ease both; }
+
+.player {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.player iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: none; display: block; }
+
+.fallback { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+.fallback a { color: var(--text); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+

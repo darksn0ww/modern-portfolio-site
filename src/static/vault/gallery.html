@@ -1,0 +1,52 @@
+  <!-- ── Gallery ───────────────────────────────────────────── -->
+  <main class="gallery" id="gallery">
+    <div class="gallery-header">
+      <a class="header-back" href="/" id="siteLink">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        <span id="siteName"></span>
+      </a>
+      <h1 id="vaultTitle"></h1>
+      <p class="gallery-date" id="vaultSubtitle"></p>
+      <button class="slideshow-btn" id="slideshowBtn">▶ Start Slideshow</button>
+
+      <div class="video-card hidden" id="videoCard" role="button" tabindex="0">
+        <img src="" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <div class="play-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-label" id="videoLabel"></div>
+      </div>
+    </div>
+
+    <div class="tab-bar-wrap">
+      <div class="tab-bar" id="tabBar"></div>
+    </div>
+
+    <div id="tabPanels"></div>
+  </main>
+
+  <!-- ── Lightbox ──────────────────────────────────────────── -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <button class="lb-btn lb-fullscreen" id="lbFullscreen" aria-label="Full-screen presentation mode">
+      <svg class="icon-expand" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </button>
+    <span class="lb-counter" id="lbCounter" role="status" aria-live="polite"></span>
+<button class="lb-pause" id="lbPause" aria-label="Pause slideshow">⏸ Pause</button>
+    <a class="lb-download" id="lbDownload" download aria-label="Download this photo">
+      <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 8h14v2H5z"/></svg>
+      Download
+    </a>
+  </div>
+

@@ -1,0 +1,14 @@
+{
+  "title": "Summer Trip",
+  "subtitle": "July 2025",
+  "film": { "id": "YOUTUBE_VIDEO_ID", "label": "Watch the highlights" },
+  "films": {
+    "highlights": { "title": "The Highlights", "id": "YOUTUBE_VIDEO_ID" }
+  },
+  "galleries": [
+    { "label": "Day one", "key": "day-one", "film": { "slug": "highlights", "label": "watch the highlights" } },
+    { "label": "Day two", "key": "day-two" },
+    { "label": "Contact sheet", "key": "contact-sheet", "columns": 4, "slideshow": false },
+    { "label": "Share yours", "key": "share", "link": { "url": "https://example.com/upload", "title": "Share your photos", "text": "Add your own photos and videos from the trip.", "button": "Open the upload page" } }
+  ]
+}

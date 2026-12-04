@@ -1,0 +1,101 @@
+body { padding: 4.5rem max(16px, env(safe-area-inset-right)) calc(6.5rem + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); line-height: 1.6; }
+
+.cv { max-width: 42rem; margin: 0 auto; animation: fadeUp 0.5s ease both; }
+
+.chead { display: flex; gap: 1.5rem; align-items: center; margin: 1rem 0 2rem; flex-wrap: wrap; }
+
+.avatar {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--border);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--border);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 8%; display: block; -webkit-user-drag: none; user-select: none; }
+
+.name { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.meta { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
+
+.links { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.9rem; }
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: 50px;
+  padding: 0.4rem 0.95rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.pill:hover { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 1px 0 var(--glass-edge), 0 4px 10px rgba(0,0,0,0.12); }
+.pill.hl { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+.pill.hl:hover { color: var(--bg); opacity: 0.9; }
+[data-contrast="high"] .pill:hover { color: var(--text); border-color: var(--text); }
+[data-contrast="high"] .pill { background: var(--surface); box-shadow: none; border-width: 2px; font-weight: 700; }
+[data-contrast="high"] .pill.hl { background: #fff; color: #000; }
+
+.cv h2 {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 2.25rem 0 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.about { font: 1.2rem/1.7 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips span {
+  font-size: 0.8rem;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+  border-radius: 50px;
+  padding: 0.25rem 0.8rem;
+  color: var(--muted);
+}
+@media (prefers-reduced-transparency: reduce) { .chips span { background: var(--surface); } }
+[data-contrast="high"] .chips span { background: var(--surface); border-color: var(--border); box-shadow: none; color: #fff; }
+
+details { border: 1px solid var(--border); border-radius: 0.9rem; background: var(--surface); margin-top: 0.6rem; }
+summary { padding: 0.8rem 1rem; min-height: 2.75rem; cursor: pointer; font-size: 0.92rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); }
+details[open] summary::after { content: "\2013"; }
+details .in { padding: 0 1rem 1rem; }
+
+.job { padding: 0.7rem 0; border-top: 1px solid var(--border); font-size: 0.88rem; }
+.job h3 { font-size: 0.95rem; font-weight: 600; }
+.job .d { color: var(--muted); font-size: 0.8rem; }
+.job p { color: var(--muted); margin-top: 0.2rem; }
+
+footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 3rem; }
+footer a { color: inherit; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) { .name { font-size: 1.6rem; } }
+
+@media print {
+  body { padding: 0; background: #fff; color: #000; }
+  .top-nav, .pdf-btn, #pdfBtn, summary::after { display: none !important; }
+  details { border: none; background: none; }
+  summary { padding-left: 0; font-weight: 700; }
+  .cv { animation: none; }
+}

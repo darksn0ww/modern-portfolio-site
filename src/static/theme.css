@@ -1,0 +1,250 @@
+/* ─────────────────────────────────────────────────────────────
+   Shared theme for every page on this site:
+   palette (light / dark / high-contrast), base typography,
+   the three accessibility toggles, focus styles, reduced motion.
+   Pair with /a11y.js (toggle behaviour).
+   ───────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Smooth text-size change when the "A" toggle is used */
+html { transition: font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-fontsize="large"] { font-size: 120%; }
+
+:root {
+  --bg:      #f8f8f6;
+  --text:    #1a1a1a;
+  --muted:   #6b6b6b;
+  --border:  #e4e4e0;
+  --surface: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg:      #111110;
+  --text:    #f0f0ee;
+  --muted:   #a09f99;
+  --border:  #2c2c2a;
+  --surface: #1c1c1a;
+}
+
+[data-contrast="high"] {
+  --bg:      #000000;
+  --text:    #ffffff;
+  --muted:   #dddddd;
+  --border:  #ffffff;
+  --surface: #000000;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  min-height: 100dvh;
+  transition: background 0.25s, color 0.25s;
+}
+[data-contrast="high"] body { transition: none; }
+
+/* ── Keyboard focus ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* ── Accessibility toggles (theme / contrast / text size) ─── */
+.theme-toggle, .contrast-toggle, .size-toggle {
+  position: fixed;
+  top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.18s, border-color 0.18s, background 0.25s;
+  z-index: 50;
+}
+
+.theme-toggle    { right: 1rem; }
+.contrast-toggle { right: 4.25rem; }
+.size-toggle     { right: 7.5rem; }
+
+.theme-toggle:hover, .contrast-toggle:hover, .size-toggle:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.theme-toggle svg, .contrast-toggle svg { width: 1rem; height: 1rem; fill: currentColor; }
+
+.icon-moon { display: block; }
+.icon-sun  { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun  { display: block; }
+
+[data-contrast="high"] .contrast-toggle { color: var(--text); border-color: var(--text); border-width: 2px; }
+[data-fontsize="large"] .size-toggle    { color: var(--text); border-color: var(--text); border-width: 2px; }
+
+.size-icon { font-weight: 700; line-height: 1; display: flex; align-items: baseline; gap: 1px; }
+.si-sm { font-size: 0.56rem; }
+.si-lg { font-size: 0.875rem; }
+
+/* Phones: content pushed clear of the toggle row */
+@media (max-width: 480px) {
+  body { padding-top: max(4.5rem, env(safe-area-inset-top)) !important; }
+  .theme-toggle, .contrast-toggle, .size-toggle { top: 0.75rem; }
+  .theme-toggle    { right: 0.75rem; }
+  .contrast-toggle { right: 4rem; }
+  .size-toggle     { right: 7.25rem; }
+}
+
+@media print {
+  .theme-toggle, .contrast-toggle, .size-toggle { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Floating tab bar (iOS-style): Home | CV, with a sliding selection pill */
+.top-nav {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 0; right: 0;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  padding: 0.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.top-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.25rem;
+  min-height: 2.65rem;
+  padding: 0 1.1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: color 0.18s;
+}
+.top-nav a:hover { color: var(--text); }
+.top-nav a[aria-current] { color: var(--accent); }
+.top-nav a[aria-current] { font-weight: 600; }
+[data-contrast="high"] .top-nav { border: 2px solid #fff; }
+[data-contrast="high"] .top-nav a { font-weight: 700; }
+
+/* The selection pill lives inside the current link. Each page puts it in a
+   different link, and a cross-document view transition slides it between. */
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--pill-fill);
+  box-shadow: inset 0 1px 0.5px var(--pill-rim), inset 0 -1px 0.5px rgba(0, 0, 0, 0.06),
+              inset 0 0 0 1px var(--pill-edge), 0 2px 10px rgba(0, 0, 0, 0.12);
+  view-transition-name: nav-pill;
+}
+.nav-pill::after { /* specular sheen across the top of the lens */
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%);
+  opacity: var(--pill-sheen);
+}
+
+@view-transition { navigation: auto; }
+::view-transition-group(nav-pill) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ── Liquid Glass ─────────────────────────────────────────────
+   Glass lives only on the floating controls (the Home | CV nav and
+   the three toggles), never on content. A soft fade where content
+   scrolls under them stands in for Apple's scroll edge effect.
+   Reduce Transparency, high contrast and no-backdrop-filter all
+   fall back to the plain solid surfaces above. */
+:root {
+  --glass-fill: rgba(255, 255, 255, 0.5);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-drop: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --accent: #b04a2f;
+  --on-accent: #ffffff;
+  --pill-fill: rgba(176, 74, 47, 0.14);
+  --pill-rim: rgba(255, 255, 255, 0.9);
+  --pill-edge: rgba(176, 74, 47, 0.35);
+  --pill-sheen: 0.55;
+}
+[data-theme="dark"] {
+  --glass-fill: rgba(44, 44, 42, 0.45);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-drop: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --accent: #e8896d;
+  --on-accent: #1a1a1a;
+  --pill-fill: rgba(232, 137, 109, 0.22);
+  --pill-rim: rgba(255, 255, 255, 0.35);
+  --pill-edge: rgba(232, 137, 109, 0.35);
+  --pill-sheen: 0.18;
+}
+
+.top-nav, .theme-toggle, .contrast-toggle, .size-toggle {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-drop);
+  z-index: 50;
+}
+.theme-toggle:hover, .contrast-toggle:hover, .size-toggle:hover { border-color: var(--muted); }
+
+/* Scroll edge: content blurs and fades as it passes under the controls */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4.75rem;
+  background: linear-gradient(var(--bg), transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+  pointer-events: none;
+  z-index: 40;
+}
+
+@media print { body::before { display: none; } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .top-nav, .theme-toggle, .contrast-toggle, .size-toggle {
+    background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-color: var(--border); box-shadow: none;
+  }
+  body::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top-nav, .theme-toggle, .contrast-toggle, .size-toggle { background: var(--surface); }
+}
+[data-contrast="high"] .top-nav,
+[data-contrast="high"] .theme-toggle,
+[data-contrast="high"] .contrast-toggle,
+[data-contrast="high"] .size-toggle {
+  background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-color: var(--border); box-shadow: none;
+}
+[data-contrast="high"] body::before { display: none; }
+[data-contrast="high"] .nav-pill { background: #fff; box-shadow: none; }
+[data-contrast="high"] .nav-pill::after { display: none; }
+[data-contrast="high"] .top-nav a[aria-current] { color: #000; }

@@ -1,0 +1,36 @@
+name = "modern-portfolio-site"
+compatibility_date = "2025-06-01"
+main = "worker.js"
+
+# Only ./dist (built by `npm run build`) is published. worker.js, tools/ etc. are never served.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = true
+
+# Optional settings (see README). All of these can be left out.
+[vars]
+VAULT_PATH = "/vault"
+# CANONICAL = "https://example.com"
+# SHORT_HOSTS = "ex.am,www.ex.am"
+# REDIRECTS = '{"/hello":"https://example.com/cv"}'
+
+# PRIVATE bucket for the password-protected vaults: never enable public access on it.
+# Photos are only served by the Worker, after the session cookie has been checked.
+# Remove this block (and set vault.enabled to false in site.config.json) if you don't want vaults.
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "portfolio-vaults"
+
+# Optional: per-IP limit on login attempts (needs Wrangler 4.36+). 5 attempts a minute per location.
+[[ratelimits]]
+name = "AUTH_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[observability]
+enabled = true

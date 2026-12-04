@@ -1,0 +1,17 @@
+{
+  "name": "modern-portfolio-site",
+  "version": "1.0.0",
+  "description": "A fast, accessible portfolio site on Cloudflare Workers, with optional password-protected photo vaults in R2.",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/worker.test.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.36.0"
+  }
+}

@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// Builds the static site into ./dist (or --out).
+//   node tools/build.mjs [--config site.config.json] [--assets <dir>] [--out dist]
+// --assets is an overlay folder: its files are copied over the placeholders (headshot.jpg, logo.svg,
+// logo.png, favicon.ico, apple-touch-icon.png, or anything else you want served at the site root).
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import home from '../src/pages/home.mjs';
+import cv from '../src/pages/cv.mjs';
+import lock from '../src/pages/lock.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const opt = (name, fallback) => { const i = args.indexOf('--' + name); return i >= 0 ? resolve(args[i + 1]) : fallback; };
+const configPath = opt('config', join(root, 'site.config.json'));
+const assets = opt('assets', null);
+const out = opt('out', join(root, 'dist'));
+
+const c = JSON.parse(readFileSync(configPath, 'utf8'));
+const need = (cond, msg) => { if (!cond) { console.error(`site config: ${msg}`); process.exit(1); } };
+need(c.site && c.site.name && /^https?:\/\//.test(c.site.url || ''), 'site.name and site.url (https://…) are required');
+need(c.hero && Array.isArray(c.hero.nameLines), 'hero.nameLines must be a list');
+need(Array.isArray(c.links), 'links must be a list');
+need(c.cv && Array.isArray(c.cv.skills) && Array.isArray(c.cv.groups) && Array.isArray(c.cv.links), 'cv needs skills, groups and links lists');
+c.site.url = c.site.url.replace(/\/+$/, '');
+const vaultOn = !!(c.vault && c.vault.enabled);
+if (vaultOn) need(c.vault.lock && c.vault.lock.title, 'vault.lock.title is required when the vault is enabled');
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+const staticDir = join(root, 'src', 'static');
+for (const f of readdirSync(staticDir, { withFileTypes: true })) {
+  if (f.isFile()) cpSync(join(staticDir, f.name), join(out, f.name));
+}
+if (vaultOn) {
+  cpSync(join(staticDir, 'vault'), join(out, '_v'), { recursive: true });
+  writeFileSync(join(out, '_v', 'index.html'), lock(c));
+}
+if (assets) {
+  need(existsSync(assets), `assets folder not found: ${assets}`);
+  cpSync(assets, out, { recursive: true });
+}
+
+writeFileSync(join(out, 'index.html'), home(c));
+writeFileSync(join(out, 'cv.html'), cv(c));
+const m = c.manifest || {};
+writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({
+  name: c.site.name,
+  short_name: m.shortName || c.site.name,
+  description: c.site.tagline,
+  start_url: '/',
+  display: 'standalone',
+  background_color: m.backgroundColor || '#f8f8f6',
+  theme_color: m.themeColor || '#1a1a1a',
+  icons: [
+    { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    { src: '/logo.png', sizes: '512x512', type: 'image/png' },
+    { src: '/logo.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+  ],
+}, null, 2) + '\n');
+
+console.log(`built ${out}${vaultOn ? ' (vault enabled)' : ''}`);
