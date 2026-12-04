@@ -34,6 +34,14 @@ const staticDir = join(root, 'src', 'static');
 for (const f of readdirSync(staticDir, { withFileTypes: true })) {
   if (f.isFile()) cpSync(join(staticDir, f.name), join(out, f.name));
 }
+// Fonts: "system" (default) uses the visitor's own fonts; "modern" self-hosts Inter + Fraunces (OFL).
+const modern = (c.theme && c.theme.fonts) === 'modern';
+if (modern) cpSync(join(staticDir, 'fonts'), join(out, 'fonts'), { recursive: true });
+writeFileSync(join(out, 'fonts.css'), modern ? `@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/fonts/inter-latin-wght-normal.woff2) format("woff2-variations"); }
+@font-face { font-family: "Fraunces Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/fonts/fraunces-latin-wght-normal.woff2) format("woff2-variations"); }
+body, button, input { font-family: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+h1, .big, .name { font-family: "Fraunces Variable", Georgia, "Times New Roman", serif; }
+` : '/* theme.fonts is "system": the visitor\'s own fonts are used. */\n');
 if (vaultOn) {
   cpSync(join(staticDir, 'vault'), join(out, '_v'), { recursive: true });
   writeFileSync(join(out, '_v', 'index.html'), lock(c));

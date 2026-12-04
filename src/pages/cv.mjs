@@ -28,6 +28,7 @@ export default function cv(c) {
   <script src="/theme-init.js"></script>
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/cv.css">
+  <link rel="stylesheet" href="/fonts.css">
 </head>
 <body>
 ${toggles()}

@@ -15,6 +15,7 @@ export default function lock(c) {
   <script src="/theme-init.js"></script>
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/_v/gallery.css">
+  <link rel="stylesheet" href="/fonts.css">
 </head>
 <body>
 ${toggles()}

@@ -137,6 +137,10 @@ function buildTabs(GALLERIES) {
   const tabBar = $('tabBar');
   const panels = $('tabPanels');
   tabBar.innerHTML = '';
+  const pill = document.createElement('span');
+  pill.className = 'tab-pill no-anim';
+  pill.setAttribute('aria-hidden', 'true');
+  tabBar.appendChild(pill);
   panels.innerHTML = '';
   tabBar.setAttribute('role', 'tablist');
   tabBar.setAttribute('aria-label', 'Photo galleries');
@@ -179,6 +183,11 @@ function buildTabs(GALLERIES) {
     if (initIdx >= 0) switchTab(initIdx);
   }
 
+  // Selection oval: place it without animating, then let it slide on later switches
+  movePill();
+  requestAnimationFrame(() => pill.classList.remove('no-anim'));
+  new ResizeObserver(movePill).observe(tabBar); // keep the oval aligned if the text size or window changes
+
   // Photo tiles: click, Enter and Space all open the lightbox
   document.querySelectorAll('.photo-item').forEach(item => {
     const open = () => {
@@ -201,6 +210,17 @@ function switchTab(i) {
   document.querySelectorAll('.tab-panel').forEach((p, j) => p.classList.toggle('active', j === i));
   const key = document.querySelectorAll('.tab-btn')[i]?.dataset.key;
   if (key) history.replaceState(null, '', '#' + key);
+  movePill();
+  document.querySelectorAll('.tab-btn')[i]?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+}
+
+// Slide the glass oval under the active tab
+function movePill() {
+  const pill = document.querySelector('.tab-pill');
+  const active = document.querySelector('.tab-btn.active');
+  if (!pill || !active) return;
+  pill.style.width = active.offsetWidth + 'px';
+  pill.style.transform = `translateX(${active.offsetLeft}px)`;
 }
 
 function renderLinkPanel(gallery) {

@@ -7,39 +7,93 @@
     "description": "Alex Example — designer and maker based in Exampleshire.",
     "location": "Exampleshire"
   },
+  "theme": {
+    "fonts": "modern"
+  },
   "hero": {
     "greeting": "Hello, I’m",
-    "nameLines": ["Alex", "Example"],
+    "nameLines": [
+      "Alex",
+      "Example"
+    ],
     "portraitAlt": "Portrait of Alex Example"
   },
   "links": [
-    { "label": "Email", "icon": "email", "url": "hello@example.com" },
-    { "label": "Instagram", "icon": "instagram", "url": "https://instagram.com/example" },
-    { "label": "X", "icon": "x", "url": "https://x.com/example" },
-    { "label": "Spotify", "icon": "spotify", "url": "https://open.spotify.com/user/example" },
-    { "label": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/in/example" }
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "hello@example.com"
+    },
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://instagram.com/example"
+    },
+    {
+      "label": "X",
+      "icon": "x",
+      "url": "https://x.com/example"
+    },
+    {
+      "label": "Spotify",
+      "icon": "spotify",
+      "url": "https://open.spotify.com/user/example"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://linkedin.com/in/example"
+    }
   ],
   "cv": {
     "navLabel": "CV",
     "description": "CV of Alex Example, designer and maker based in Exampleshire.",
-    "links": ["email", "linkedin"],
+    "links": [
+      "email",
+      "linkedin"
+    ],
     "pdfLabel": "Download CV (PDF)",
     "intro": "Designer with a decade of experience turning rough ideas into things people use. Comfortable working alone or in small teams, and happiest when explaining a complicated idea simply.",
-    "skills": ["Product design", "Prototyping", "Illustration", "Workshops", "Accessibility", "Writing"],
+    "skills": [
+      "Product design",
+      "Prototyping",
+      "Illustration",
+      "Workshops",
+      "Accessibility",
+      "Writing"
+    ],
     "groups": [
       {
         "summary": "Work history · 2015 to now",
         "items": [
-          { "title": "Senior Designer · Example Studio", "when": "Jan 2021 – Present · Exampletown", "text": "Leads design for client projects from first sketch to launch." },
-          { "title": "Designer · Sample Co", "when": "Jun 2017 – Dec 2020 · Samplebury", "text": "Built the company’s design system and mentored two junior designers." },
-          { "title": "Junior Designer · Placeholder Ltd", "when": "Sep 2015 – May 2017", "text": "Produced layouts, icons and illustrations for print and web." }
+          {
+            "title": "Senior Designer · Example Studio",
+            "when": "Jan 2021 – Present · Exampletown",
+            "text": "Leads design for client projects from first sketch to launch."
+          },
+          {
+            "title": "Designer · Sample Co",
+            "when": "Jun 2017 – Dec 2020 · Samplebury",
+            "text": "Built the company’s design system and mentored two junior designers."
+          },
+          {
+            "title": "Junior Designer · Placeholder Ltd",
+            "when": "Sep 2015 – May 2017",
+            "text": "Produced layouts, icons and illustrations for print and web."
+          }
         ]
       },
       {
         "summary": "Education and certificates",
         "items": [
-          { "title": "BA Design", "when": "Example University · 2012 – 2015" },
-          { "title": "Accessibility fundamentals certificate", "when": "Example Academy · 2020" }
+          {
+            "title": "BA Design",
+            "when": "Example University · 2012 – 2015"
+          },
+          {
+            "title": "Accessibility fundamentals certificate",
+            "when": "Example Academy · 2020"
+          }
         ]
       }
     ],
@@ -55,5 +109,9 @@
       "requestEmail": "hello@example.com"
     }
   },
-  "manifest": { "shortName": "Alex Example", "themeColor": "#1a1a1a", "backgroundColor": "#f8f8f6" }
+  "manifest": {
+    "shortName": "Alex Example",
+    "themeColor": "#1a1a1a",
+    "backgroundColor": "#f8f8f6"
+  }
 }
