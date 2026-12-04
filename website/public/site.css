@@ -48,8 +48,6 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; text-align: center
 .card p { color: var(--muted); font-size: .95rem; }
 code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; }
 .card code { background: color-mix(in srgb, var(--text) 8%, transparent); padding: .1em .35em; border-radius: .35em; }
-.pw { text-align: center; margin-top: 1rem; }
-.pw code { display: inline-block; font-size: 1.15rem; padding: .5rem 1.1rem; border-radius: 50px; background: var(--code); border: 1px dashed var(--accent); color: var(--accent); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; align-items: start; }
 .pair.small { grid-template-columns: 2.3fr 1fr; align-items: center; }
 figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
