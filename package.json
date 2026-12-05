@@ -9,6 +9,7 @@
     "setup": "node tools/setup.mjs",
     "check": "node tools/check.mjs",
     "og": "node tools/og.mjs",
+    "pdf": "node tools/pdf.mjs",
     "demo": "node tools/demo.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test",

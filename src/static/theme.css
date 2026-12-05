@@ -100,7 +100,9 @@ body {
   .size-toggle     { right: 7.25rem; }
 }
 
+/* Printing and the CV PDF are always the light version, whatever theme or contrast is on screen. */
 @media print {
+  html, html[data-theme], html[data-contrast] { --bg: #fff; --text: #1a1a1a; --muted: #555; --border: #ccc; --surface: #fff; --glass-fill: transparent; --glass-edge: #ccc; }
   .theme-toggle, .contrast-toggle, .size-toggle { display: none !important; }
 }
 

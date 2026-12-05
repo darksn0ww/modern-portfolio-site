@@ -61,6 +61,8 @@ if (assets) {
 
 // A share image (og.png, from `npm run og` or your own) is used for link previews when present.
 if (existsSync(join(out, 'og.png'))) c.site.ogImage = '/og.png';
+// A cv.pdf (from `npm run pdf`) is opened by the CV page's download link; without one the button prints the page.
+if (existsSync(join(out, 'cv.pdf'))) c.cv.pdf = '/cv.pdf';
 writeFileSync(join(out, 'index.html'), home(c));
 writeFileSync(join(out, 'cv.html'), cv(c));
 if (c.projects) writeFileSync(join(out, 'projects.html'), projects(c));

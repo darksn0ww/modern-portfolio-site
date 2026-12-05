@@ -40,7 +40,7 @@ ${nav('cv', c)}
         <p class="meta">${esc(s.location)}</p>
         <div class="links">
           ${links.map(l => pill(l, ICONS, LINK_ICON, false)).join('\n          ')}
-          <button class="pill hl" id="pdfBtn" type="button">${esc(v.pdfLabel || 'Download CV (PDF)')}</button>
+          ${v.pdf ? `<a class="pill hl" id="pdfBtn" href="${esc(v.pdf)}" target="_blank" rel="noopener">` : '<button class="pill hl" id="pdfBtn" type="button">'}${esc(v.pdfLabel || 'Download CV (PDF)')}${v.pdf ? '</a>' : '</button>'}
         </div>
       </div>
     </header>
