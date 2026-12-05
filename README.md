@@ -57,7 +57,7 @@ Prefer to start in the browser? [![Deploy to Cloudflare](https://deploy.workers.
 | Check before you deploy: leftover demo text, missing alt text or images, heavy images | `npm run check` |
 | Colours and layout | `src/static/theme.css`, `home.css`, `cv.css` |
 
-The CV page prints cleanly (the "Download CV (PDF)" button opens the print dialog with everything expanded). After editing, `npm run build` regenerates `dist/` and `npm run deploy` publishes it. Links can use any of the built-in icons (email, instagram, x, facebook, steam, spotify, discord, linkedin); other links get a generic icon.
+The CV page prints cleanly (always in the light version, whatever the screen theme). The "Download CV (PDF)" button opens `cv.pdf` in a new tab: make it with `npm run pdf` (needs Chrome or Chromium) and commit it next to your other assets, and rerun it after editing your CV. Without a `cv.pdf` the button opens the print dialog instead. After editing, `npm run build` regenerates `dist/` and `npm run deploy` publishes it. Links can use any of the built-in icons (email, instagram, x, facebook, steam, spotify, discord, linkedin); other links get a generic icon.
 
 ## Settings (`[vars]` in `wrangler.toml`, all optional)
 
